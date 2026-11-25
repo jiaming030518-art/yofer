@@ -71,7 +71,7 @@ catalog 还保留其他待补素材车型。当前品牌为 Tesla、Honda、Toyo
 | --- | --- | --- |
 | 配色、字号、间距 | :root | 当前蓝灰 + 黑白灰体系，完整色表见 AGENTS.md |
 | 首页主视觉 | .hero、.hero-copy、.hero-card、renderHero() | 保留矢量 Logo 和图片融入背景；桌面左右构图，窄屏分行 |
-| 首页轮播名单 | heroSlides() | 排除 comparisonOnly 及 Camry，目前为 Model Y Juniper、Model X |
+| 首页轮播名单 | approvedHeroSlugs、heroSlides() | 仅 Model Y Juniper；白名单新增车型须经用户明确确认，单车不显示切换控件 |
 | 车型与素材 | img、productMedia、catalog | 名称、年份、主图、图库、零件与样式数据 |
 | 通用对比素材 | comparisonMedia()、comparisonModel() | 常规采用 assets/slug-comparison-before.webp / after.webp |
 | 目录 | catalogCard()、renderCatalogPage() | 默认已就绪车型卡片、品牌筛选及独立 Coming soon 分组 |

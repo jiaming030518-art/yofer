@@ -694,6 +694,7 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
   .container{width:calc(100% - 40px)}
   .topbar span{display:none}
   .hero{padding-top:var(--s-2)}
+  .hero:has(#heroBar:empty){min-height:calc(100svh - 107px)}
   .hero-top{gap:12px}
   .hero-copy .hero-brand-lockup{width:160px;margin-bottom:18px}
   .hero-copy h1{font-size:clamp(2.1rem,9.2vw,3rem);margin:16px 0 20px;letter-spacing:-.045em}
@@ -1110,8 +1111,10 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
     const t=(en,zh)=>state.lang==='en'?en:zh;
     function allCatalogModels(){return catalog.flatMap(b=>b.models.map(m=>({...m,brand:b.brand})))}
     function allModels(){return allCatalogModels().filter(m=>m.hasDetail)}
-    /* Camry is excluded from the homepage carousel at the owner's request. */
-    function heroSlides(){return allModels().filter(m=>!m.comparisonOnly&&m.slug!=='toyota-9th-camry-2025')}
+    // Only add a homepage slide after the site owner explicitly approves that model.
+    const approvedHeroSlugs=['tesla-model-y-juniper'];
+    const heroModels=allModels();
+    const heroSlides=()=>approvedHeroSlugs.map(slug=>heroModels.find(model=>model.slug===slug)).filter(Boolean);
     /* Use complete source photos; blend their empty margins in CSS. */
     const heroImage=m=>m.image;
     /* Hero copy changes per model. Previously every slide showed one identical
@@ -1132,8 +1135,8 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
         +`<p class="hero-description">${t('Original styling, model-specific fitment and road-ready PP material.','\u539f\u521b\u8bbe\u8ba1\u3001\u4e13\u8f66\u4e13\u7528\uff0cPP \u6750\u8d28\u53ef\u76f4\u63a5\u4e0a\u8def\u3002')}</p>`
         +`<a class="button-primary" href="#catalog" data-route="catalog">${t('Explore models','\u63a2\u7d22\u8f66\u578b')} \u2197</a>`;
       frame.innerHTML=slides.map((s,index)=>`<div class="hero-slide ${index===i?'active':''}"><img src="${heroImage(s)}" alt="YOFER ${s.brand} ${s.name} body kit"><span class="tagline"><b>${(s.kitName||s.type||'').toUpperCase()}</b> &nbsp;/&nbsp; ${s.brand.toUpperCase()} ${s.name.toUpperCase()}</span></div>`).join('');
-      bar.innerHTML=`<div class="hero-strip">${slides.map((s,index)=>`<button type="button" class="${index===i?'on':''}" data-slide="${index}" aria-pressed="${index===i}"><small>${s.brand}</small><strong>${s.name}</strong></button>`).join('')}</div>`
-        +(slides.length>1?`<div class="hero-controls"><button class="hero-arrow" id="prevSlide" type="button" aria-label="${t('Previous model','\u4e0a\u4e00\u6b3e')}">\u2190</button><button class="hero-arrow" id="nextSlide" type="button" aria-label="${t('Next model','\u4e0b\u4e00\u6b3e')}">\u2192</button></div>`:'');
+      bar.innerHTML=slides.length>1?`<div class="hero-strip">${slides.map((s,index)=>`<button type="button" class="${index===i?'on':''}" data-slide="${index}" aria-pressed="${index===i}"><small>${s.brand}</small><strong>${s.name}</strong></button>`).join('')}</div>`
+        +`<div class="hero-controls"><button class="hero-arrow" id="prevSlide" type="button" aria-label="${t('Previous model','\u4e0a\u4e00\u6b3e')}">\u2190</button><button class="hero-arrow" id="nextSlide" type="button" aria-label="${t('Next model','\u4e0b\u4e00\u6b3e')}">\u2192</button></div>`:'';
       bar.querySelectorAll('[data-slide]').forEach(b=>b.onclick=()=>setSlide(+b.dataset.slide));
       const prev=document.getElementById('prevSlide');if(prev)prev.onclick=()=>setSlide((i+slides.length-1)%slides.length);
       const next=document.getElementById('nextSlide');if(next)next.onclick=()=>setSlide((i+1)%slides.length);
@@ -1152,7 +1155,7 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
       }
       frame.querySelectorAll('.hero-slide').forEach((slide,index)=>slide.setAttribute('aria-hidden',index===i?'false':'true'));
       frame.querySelectorAll('img').forEach((image,index)=>{image.decoding='async';image.fetchPriority=index===i?'high':'auto'});
-      bar.querySelector('.hero-strip').style.setProperty('--slide-count',slides.length);
+      bar.querySelector('.hero-strip')?.style.setProperty('--slide-count',slides.length);
       if(focusedId)document.getElementById(focusedId)?.focus({preventScroll:true});
       else if(focusedSlide!==undefined)bar.querySelectorAll('[data-slide]')[Number(focusedSlide)]?.focus({preventScroll:true});
     }
@@ -1510,7 +1513,7 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
     }
     renderYoferWordmarks();
     initSmoothScroll();
-    renderChenjiamingPortraits();renderCatalogMenu();renderModels();mountMarketExperience('marketMapHome','countryList','marketResult');mountMarketExperience('marketMapCompany','countryListCompany','marketResultCompany');document.querySelectorAll('.market-result').forEach(result=>{const list=result.parentElement.querySelector('.country-list');if(list)list.before(result)});selectMarket(state.market);renderHero();initAllCompares();setInterval(()=>{const slides=heroSlides();if(!reducedMotion.matches&&state.autoplay&&!state.pause&&!document.hidden&&document.getElementById('homeView').classList.contains('active'))setSlide((state.slide+1)%slides.length)},5500);showRoute();
+    renderChenjiamingPortraits();renderCatalogMenu();renderModels();mountMarketExperience('marketMapHome','countryList','marketResult');mountMarketExperience('marketMapCompany','countryListCompany','marketResultCompany');document.querySelectorAll('.market-result').forEach(result=>{const list=result.parentElement.querySelector('.country-list');if(list)list.before(result)});selectMarket(state.market);renderHero();initAllCompares();if(heroSlides().length>1)setInterval(()=>{const slides=heroSlides();if(!reducedMotion.matches&&state.autoplay&&!state.pause&&!document.hidden&&document.getElementById('homeView').classList.contains('active'))setSlide((state.slide+1)%slides.length)},5500);showRoute();
 </script>
 </body>
 </html>
