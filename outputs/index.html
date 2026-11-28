@@ -154,14 +154,11 @@ a,button{transition:color .2s ease,background-color .2s ease,border-color .2s ea
 .hero-top{display:grid;grid-template-columns:minmax(0,1fr);
           align-items:center;min-height:clamp(430px,44vw,620px)}
 .hero-copy{grid-area:1/1;z-index:3;max-width:min(38%,480px)}
-.hero-copy .hero-brand-lockup{width:clamp(160px,18vw,244px);color:var(--ink);
-                              margin-bottom:24px;line-height:0}
-.hero-copy .hero-brand-lockup svg{width:100%;height:auto}
 .hero-copy h1{font-size:var(--t-display);line-height:1.02;letter-spacing:-.05em;
-              font-weight:600;text-transform:uppercase;margin:20px 0 24px;max-width:11ch}
+              font-weight:600;text-transform:uppercase;margin:0 0 24px;max-width:11ch}
 .hero-copy h1 span{display:block}
 .hero-copy h1 em{font-style:normal;color:var(--accent-ink)}
-.hero-copy .hero-kicker,.hero-copy .eyebrow{margin:0 0 14px;color:var(--accent-ink);
+.hero-copy .eyebrow{margin:0 0 14px;color:var(--accent-ink);
   font-family:"DM Mono",monospace;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
 .hero-copy .hero-description{color:var(--ink-2);font-size:clamp(1rem,1.25vw,1.1rem);
                              max-width:34ch;margin:0 0 28px;line-height:1.65}
@@ -716,10 +713,8 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
   .hero{padding-top:var(--s-2)}
   .hero:has(#heroBar:empty){min-height:calc(100svh - 107px)}
   .hero-top{gap:12px}
-  .hero-copy .hero-brand-lockup{width:160px;margin-bottom:18px}
-  .hero-copy h1{font-size:clamp(2.1rem,9.2vw,3rem);margin:16px 0 20px;letter-spacing:-.045em}
+  .hero-copy h1{font-size:clamp(2.1rem,9.2vw,3rem);margin-bottom:20px;letter-spacing:-.045em}
   .hero-copy .hero-description{font-size:.9375rem;margin-bottom:22px;max-width:36ch}
-  .hero-copy .hero-kicker{font-size:.6875rem}
   .hero-strip{gap:16px;margin-top:12px}
   .hero-strip button{padding:12px 0}
   .hero-strip button strong{font-size:.875rem}
@@ -1138,8 +1133,6 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
     const heroSlides=()=>approvedHeroSlugs.map(slug=>heroModels.find(model=>model.slug===slug)).filter(Boolean);
     /* Use complete source photos; blend their empty margins in CSS. */
     const heroImage=m=>m.image;
-    /* Hero copy changes per model. Previously every slide showed one identical
-       headline, which made the arrows and dots read as a broken slideshow. */
     function renderHero(){
       const focused=document.activeElement;
       const focusedId=focused?.closest('#heroBar')?focused.id:null;
@@ -1149,10 +1142,7 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
       const copy=document.getElementById('heroCopy');
       const bar=document.getElementById('heroBar');
       const i=Math.min(state.slide,slides.length-1);
-      const m=slides[i];
-      copy.innerHTML=`<div class="hero-brand-lockup" role="img" aria-label="YOFER Innovative Body Kit"><svg viewBox="0 0 746 166" preserveAspectRatio="xMinYMid meet" aria-hidden="true" focusable="false"><use href="#yofer-wordmark"></use></svg></div>`
-        +`<p class="hero-kicker">${m.brand} \u00b7 ${m.kitName||m.type}</p>`
-        +`<h1>${t('WE DESIGN<br>YOUR PRESENCE.','\u6211\u4eec\u8bbe\u8ba1<br>\u8f66\u8f86\u7684\u6c14\u573a\u3002')}</h1>`
+      copy.innerHTML=`<h1>${t('WE DESIGN<br>YOUR PRESENCE.','\u6211\u4eec\u8bbe\u8ba1<br>\u8f66\u8f86\u7684\u6c14\u573a\u3002')}</h1>`
         +`<p class="hero-description">${t('Original styling, model-specific fitment and road-ready PP material.','\u539f\u521b\u8bbe\u8ba1\u3001\u4e13\u8f66\u4e13\u7528\uff0cPP \u6750\u8d28\u53ef\u76f4\u63a5\u4e0a\u8def\u3002')}</p>`
         +`<a class="button-primary" href="#catalog" data-route="catalog">${t('Explore models','\u63a2\u7d22\u8f66\u578b')} \u2197</a>`;
       frame.innerHTML=slides.map((s,index)=>`<div class="hero-slide ${index===i?'active':''}"><img src="${heroImage(s)}" alt="YOFER ${s.brand} ${s.name} body kit"><span class="tagline"><b>${(s.kitName||s.type||'').toUpperCase()}</b> &nbsp;/&nbsp; ${s.brand.toUpperCase()} ${s.name.toUpperCase()}</span></div>`).join('');
