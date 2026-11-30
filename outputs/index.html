@@ -65,8 +65,8 @@ button,.btn,.button-primary,.button-secondary,.whatsapp-btn,.floating-wa,
 .yofer-symbol-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
 .site-opening{display:none}
 @media(prefers-reduced-motion:no-preference){
-  .site-opening:not([hidden]){--mark:clamp(208px,38vw,390px);--axis:calc(50% - .4 * var(--mark));
-    --cut:min(42vh,calc(var(--axis) - 2px));--slope-top:calc(var(--axis) + var(--cut));
+  .site-opening:not([hidden]){--mark:clamp(208px,38vw,390px);--axis:50%;
+    --cut:min(42vh,calc(50% - .4 * var(--mark) - 2px));--slope-top:calc(var(--axis) + var(--cut));
     --slope-bottom:calc(var(--axis) - var(--cut));--travel:.72s cubic-bezier(.66,0,.19,1);
     display:block;position:fixed;inset:0;z-index:100;overflow:hidden;pointer-events:none;color:var(--paper)}
   .opening-panel,.site-opening::before{position:absolute;inset:0}
