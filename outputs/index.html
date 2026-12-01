@@ -90,10 +90,11 @@ button,.btn,.button-primary,.button-secondary,.whatsapp-btn,.floating-wa,
     animation:opening-edge var(--travel) var(--opening-hold) both}
 
   /* The home layers share the panels' start time, without changing their resting styles. */
-  .opening-active :is(.site-header,#heroCopy h1,#heroFrame .hero-slide.active img,#heroBar:not(:empty)){opacity:0}
-  .opening-leaving .site-header{animation:opening-fade .45s ease-out calc(var(--opening-hold) + .27s) both}
-  .opening-leaving #heroCopy h1{animation:opening-title .54s cubic-bezier(.2,.65,.32,1) calc(var(--opening-hold) + .32s) both}
+  .opening-active :is(.topbar,.site-header,#heroCopy,#heroFrame .hero-slide.active :is(img,.tagline),#heroBar:not(:empty)){opacity:0}
+  .opening-leaving :is(.topbar,.site-header){animation:opening-fade .45s ease-out calc(var(--opening-hold) + .27s) both}
+  .opening-leaving #heroCopy{animation:opening-copy .54s cubic-bezier(.2,.65,.32,1) calc(var(--opening-hold) + .32s) both}
   .opening-leaving #heroFrame .hero-slide.active img{animation:opening-car .55s ease-out calc(var(--opening-hold) + .30s) both}
+  .opening-leaving #heroFrame .hero-slide.active .tagline{animation:opening-fade .50s ease-out calc(var(--opening-hold) + .36s) both}
   .opening-leaving #heroBar:not(:empty){animation:opening-fade .43s ease-out calc(var(--opening-hold) + .5s) both}
 }
 @keyframes opening-guides{
@@ -106,7 +107,7 @@ button,.btn,.button-primary,.button-secondary,.whatsapp-btn,.floating-wa,
 @keyframes opening-right{to{transform:translateX(calc(100% - var(--slope-bottom) + 2px))}}
 @keyframes opening-edge{0%,100%{opacity:0}38%{opacity:.72}}
 @keyframes opening-fade{from{opacity:0}to{opacity:1}}
-@keyframes opening-title{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes opening-copy{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
 @keyframes opening-car{
   from{opacity:0;filter:saturate(.86) contrast(1.02) blur(3px)}
   to{opacity:1;filter:saturate(.86) contrast(1.02) blur(0)}
