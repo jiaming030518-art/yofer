@@ -67,25 +67,50 @@ button,.btn,.button-primary,.button-secondary,.whatsapp-btn,.floating-wa,
 @media(prefers-reduced-motion:no-preference){
   .site-opening:not([hidden]){--mark:clamp(208px,38vw,390px);--axis:50%;
     --cut:min(42vh,calc(50% - .4 * var(--mark) - 2px));--slope-top:calc(var(--axis) + var(--cut));
-    --slope-bottom:calc(var(--axis) - var(--cut));--travel:.72s cubic-bezier(.66,0,.19,1);
+    --slope-bottom:calc(var(--axis) - var(--cut));--travel:.75s cubic-bezier(.66,0,.19,1);
     display:block;position:fixed;inset:0;z-index:100;overflow:hidden;pointer-events:none;color:var(--paper)}
-  .opening-panel,.site-opening::before{position:absolute;inset:0}
-  .opening-panel{display:grid;place-items:center;background:var(--ink)}
+  .opening-panel{position:absolute;inset:0;display:grid;place-items:center;background:var(--ink)}
   .opening-panel:first-child{clip-path:polygon(0 0,calc(var(--slope-top) + 1px) 0,calc(var(--slope-bottom) + 1px) 100%,0 100%)}
-  .opening-panel:last-child,.site-opening::before{clip-path:polygon(var(--slope-top) 0,100% 0,100% 100%,var(--slope-bottom) 100%)}
-  .opening-panel:last-child{background:color-mix(in srgb,var(--ink) 94%,var(--accent))}
-  .site-opening::before{content:'';background:var(--accent)}
-  .opening-panel svg{display:block;width:var(--mark);height:auto;animation:opening-wordmark .58s cubic-bezier(.2,.65,.3,1) both}
-  .is-leaving .opening-panel:first-child{animation:opening-left var(--travel) var(--opening-hold) both}
-  .is-leaving .opening-panel:last-child{animation:opening-right var(--travel) var(--opening-hold) both}
-  .site-opening.is-leaving::before{animation:opening-right var(--travel) calc(var(--opening-hold) + 15ms) both}
+  .opening-panel:last-child{clip-path:polygon(var(--slope-top) 0,100% 0,100% 100%,var(--slope-bottom) 100%);
+    background:color-mix(in srgb,var(--ink) 94%,var(--accent))}
+  .opening-panel::before,.opening-panel svg{grid-area:1/1}
+  .opening-panel::before{content:'';width:calc(var(--mark) + clamp(36px,9vw,120px));height:calc(var(--mark) * .34);
+    background:linear-gradient(var(--accent),var(--accent)) left top / 26px 1px no-repeat,
+               linear-gradient(var(--accent),var(--accent)) left top / 1px 10px no-repeat,
+               linear-gradient(var(--accent),var(--accent)) right bottom / 26px 1px no-repeat,
+               linear-gradient(var(--accent),var(--accent)) right bottom / 1px 10px no-repeat;
+    animation:opening-guides .62s ease-out both}
+  .opening-panel svg{display:block;width:var(--mark);height:auto;animation:opening-wordmark .55s cubic-bezier(.35,.1,.25,1) .3s both}
+  .opening-leaving .opening-panel:first-child{animation:opening-left var(--travel) var(--opening-hold) both}
+  .opening-leaving .opening-panel:last-child{animation:opening-right var(--travel) var(--opening-hold) both}
+  .opening-leaving .opening-panel:last-child::after{content:'';position:absolute;inset:0;
+    clip-path:polygon(var(--slope-top) 0,calc(var(--slope-top) + 2px) 0,
+      calc(var(--slope-bottom) + 2px) 100%,var(--slope-bottom) 100%);
+    background:linear-gradient(transparent,var(--accent) 24%,var(--accent) 76%,transparent);
+    animation:opening-edge var(--travel) var(--opening-hold) both}
+
+  /* The home layers share the panels' start time, without changing their resting styles. */
+  .opening-active :is(.site-header,#heroCopy h1,#heroFrame .hero-slide.active img,#heroBar:not(:empty)){opacity:0}
+  .opening-leaving .site-header{animation:opening-fade .45s ease-out calc(var(--opening-hold) + .27s) both}
+  .opening-leaving #heroCopy h1{animation:opening-title .54s cubic-bezier(.2,.65,.32,1) calc(var(--opening-hold) + .32s) both}
+  .opening-leaving #heroFrame .hero-slide.active img{animation:opening-car .55s ease-out calc(var(--opening-hold) + .30s) both}
+  .opening-leaving #heroBar:not(:empty){animation:opening-fade .43s ease-out calc(var(--opening-hold) + .5s) both}
 }
-@keyframes opening-wordmark{
-  from{clip-path:polygon(0 0,0 0,-22% 100%,0 100%)}
-  to{clip-path:polygon(0 0,122% 0,100% 100%,0 100%)}
+@keyframes opening-guides{
+  from{opacity:0;transform:scaleX(.94)}
+  45%{opacity:.48}
+  to{opacity:0;transform:scaleX(1)}
 }
+@keyframes opening-wordmark{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @keyframes opening-left{to{transform:translateX(calc(0px - var(--slope-top) - 2px))}}
 @keyframes opening-right{to{transform:translateX(calc(100% - var(--slope-bottom) + 2px))}}
+@keyframes opening-edge{0%,100%{opacity:0}38%{opacity:.72}}
+@keyframes opening-fade{from{opacity:0}to{opacity:1}}
+@keyframes opening-title{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes opening-car{
+  from{opacity:0;filter:saturate(.86) contrast(1.02) blur(3px)}
+  to{opacity:1;filter:saturate(.86) contrast(1.02) blur(0)}
+}
 .container{width:min(var(--max),calc(100% - var(--gutter)*2));margin:0 auto}
 .mono{font-family:"DM Mono",monospace;text-transform:uppercase;
       letter-spacing:.1em;font-size:.75rem;color:var(--ink-2)}
@@ -799,22 +824,35 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
     const opening=document.getElementById('siteOpening');
     const motion=window.matchMedia('(prefers-reduced-motion:no-preference)');
     if((location.hash&&location.hash!=='#home')||!motion.matches||document.hidden){opening.remove();return}
+    const root=document.documentElement;
     const listeners=new AbortController();
+    const {signal}=listeners;
     const started=performance.now();
-    const leave=()=>{
-      clearTimeout(fallback);
-      if(opening.classList.contains('is-leaving'))return;
-      opening.style.setProperty('--opening-hold',`${Math.max(0,800-(performance.now()-started))}ms`);
-      opening.classList.add('is-leaving');
+    let timer;
+    const dismiss=()=>{
+      clearTimeout(timer);
+      listeners.abort();
+      root.classList.remove('opening-active','opening-leaving');
+      root.style.removeProperty('--opening-hold');
+      opening.remove();
     };
-    const fallback=setTimeout(leave,2000);
-    const dismiss=()=>{clearTimeout(fallback);listeners.abort();opening.remove()};
-    for(const event of ['pointerdown','keydown','wheel','focusin','pagehide','hashchange']){
-      window.addEventListener(event,dismiss,{capture:true,passive:true,signal:listeners.signal});
+    const leave=()=>{
+      clearTimeout(timer);
+      const hold=Math.max(0,1150-(performance.now()-started));
+      root.style.setProperty('--opening-hold',`${hold}ms`);
+      root.classList.add('opening-leaving');
+      // Allow the last home layer (930ms after the split starts) to finish painting.
+      timer=setTimeout(dismiss,hold+1000);
+    };
+    for(const event of ['pointerdown','touchstart','keydown','wheel','focusin','pagehide','hashchange']){
+      window.addEventListener(event,dismiss,{capture:true,passive:true,signal});
     }
-    motion.addEventListener('change',dismiss,{signal:listeners.signal});
-    document.addEventListener('DOMContentLoaded',leave,{once:true,signal:listeners.signal});
-    opening.addEventListener('animationend',event=>{if(event.target===opening&&event.pseudoElement==='::before')dismiss()},{signal:listeners.signal});
+    motion.addEventListener('change',dismiss,{signal});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)dismiss()},{signal});
+    document.addEventListener('DOMContentLoaded',leave,{once:true,signal});
+    // If parsing stalls, stop covering the page instead of prolonging the intro.
+    timer=setTimeout(dismiss,1500);
+    root.classList.add('opening-active');
     opening.hidden=false;
   })();
 </script>
