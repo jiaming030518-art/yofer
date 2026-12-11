@@ -607,7 +607,7 @@ section{position:relative}
 #modelView .detail-subhead{display:flex;align-items:flex-end;justify-content:space-between;
   gap:24px;margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 #modelView .detail-subhead .mono{margin:0}
-#modelView .detail-subhead h3{margin:0;font-size:clamp(1.2rem,2vw,1.7rem);line-height:1.1;
+#modelView .detail-subhead :is(h2,h3){margin:0;font-size:clamp(1.2rem,2vw,1.7rem);line-height:1.1;
   letter-spacing:-.03em;text-align:right;font-weight:500}
 #modelView .detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
   gap:30px;margin:0}
@@ -617,6 +617,8 @@ section{position:relative}
 #modelView .detail-item span:last-child{color:var(--ink-2);text-align:right;overflow-wrap:anywhere}
 #modelView .support-note{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);
   color:var(--ink-2);font-size:.875rem}
+#modelLeadComparison:not(:empty){margin-bottom:var(--s-3)}
+#modelLeadComparison .support-note{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
 #modelView .compare-shell{width:100%;margin:0;background:var(--recess);border:1px solid var(--frame)}
 #modelView .compare-shell>img,#modelView .compare-after img{object-fit:cover}
 #modelView[data-mode="comparison-only"] .model-image,
@@ -790,7 +792,7 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
   #modelView .model-hero h1{font-size:clamp(1.9rem,9vw,2.6rem)}
   #modelView .model-detail-section{padding:70px 0}
   #modelView .detail-subhead{display:grid;gap:7px;margin-bottom:15px}
-  #modelView .detail-subhead h3{text-align:left}
+  #modelView .detail-subhead :is(h2,h3){text-align:left}
   #modelView .detail-grid{grid-template-columns:1fr;gap:0}
   #modelView .style-gallery-control{width:44px;height:44px}
   #modelView .style-gallery-control.prev{left:8px}
@@ -1081,6 +1083,7 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
       </div>
     </div></section>
     <section class="model-detail-section"><div class="container">
+      <div id="modelLeadComparison"></div>
       <div class="section-head">
         <div><p class="mono">Styling options</p><h2>Choose your look.</h2></div>
         <p>Each style is shown as a complete direction. Individual components can also be discussed separately.</p>
@@ -1180,7 +1183,9 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
     const catalog = [
       {brand:'Tesla',models:[
         {slug:'tesla-model-y-2020-2024',name:'Model Y',year:'2020-2024'},
-        {slug:'tesla-model-y-juniper',name:'Model Y Juniper',year:'2025+',image:img.hero,type:'Full Body Kit',hasDetail:true,kitName:'Dragon Flame PRO',before:productMedia.modelYJuniper.before,after:productMedia.modelYJuniper.after,gallery:productMedia.modelYJuniper.gallery,styles:[{name:'Dragon Flame PRO',kitOverview:img.kitOverview,components:[['Front Lip',img.frontLip],['Side Skirts',img.sideSkirts],['Rear Lip',img.rearLip],['Rear Spoiler',img.rearSpoiler]]}]},
+        {slug:'tesla-model-y-juniper',name:'Model Y Juniper',year:'2025+',image:img.hero,type:'Full Body Kit',hasDetail:true,kitName:'Dragon Flame PRO',
+          leadComparisonHint:['Drag to see how the YOFER front lip changes the lower edge of the bumper.','左右拖动，对比原厂前保险杠下沿与加装 YOFER 前唇后的轮廓。'],
+          before:productMedia.modelYJuniper.before,after:productMedia.modelYJuniper.after,gallery:productMedia.modelYJuniper.gallery,styles:[{name:'Dragon Flame PRO',kitOverview:img.kitOverview,components:[['Front Lip',img.frontLip],['Side Skirts',img.sideSkirts],['Rear Lip',img.rearLip],['Rear Spoiler',img.rearSpoiler]]}]},
         {slug:'tesla-model-y-l',name:'Model Y L',year:''},
         {slug:'tesla-model-3-2019-2022',name:'Model 3',year:'2019-2022'},
         {slug:'tesla-model-3-2023-2026',name:'Model 3',year:'2023-2026',...comparisonModel('tesla-model-3-2023-2026')},
@@ -1303,6 +1308,23 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
       document.querySelectorAll('[data-route]').forEach(bindRoute);
     }
     function renderCountries(id){const el=document.getElementById(id);if(el)el.innerHTML=countries.map(c=>`<span class="country">${c}</span>`).join('')}
+    function modelComparison(m,style,hint=''){
+      const before=style.before||m.before;
+      const after=style.after||m.after;
+      if(!before||!after)return '';
+      const heading=hint?'h2':'h3';
+      return `<section class="detail-block">
+        <div class="detail-subhead"><p class="mono">Before / After</p><${heading}>Stock to YOFER</${heading}></div>
+        <div class="compare-shell">
+          <img src="${before}" alt="${m.brand} ${m.name} before YOFER body kit installation">
+          <div class="compare-after"><img src="${after}" alt="${m.brand} ${m.name} after YOFER body kit installation"></div>
+          <span class="compare-label after">AFTER / YOFER KIT</span><span class="compare-label before">BEFORE / STOCK</span>
+          <input class="compare-range" type="range" min="10" max="90" value="52" aria-label="Compare ${m.name} before and after images"${hint?' aria-describedby="modelCompareHint"':''}>
+          <span class="compare-handle" aria-hidden="true">↔</span>
+        </div>
+        <p class="support-note">${hint?`<span id="modelCompareHint">${hint}</span>`:''}<span>Installation support available on request.</span></p>
+      </section>`;
+    }
     function renderModel(slug){
       const m=allModels().find(x=>x.slug===slug)||allModels()[0];
       const styles=m.styles||[{name:'Current development',components:[['Full view',m.image]]}];
@@ -1317,14 +1339,14 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
       const styleNav=document.getElementById('styleNav');
       styleNav.hidden=styles.length<=1;
       styleNav.innerHTML=styles.length>1?styles.map((style,index)=>`<button class="style-btn ${index===0?'active':''}" type="button" data-style="${index}">Style ${String.fromCharCode(65+index)}</button>`).join(''):'';
+      const leadHint=styles.length===1&&m.leadComparisonHint?t(...m.leadComparisonHint):'';
+      document.getElementById('modelLeadComparison').innerHTML=leadHint?modelComparison(m,styles[0],leadHint):'';
       document.getElementById('stylePanels').innerHTML=styles.map((style,index)=>{
-        const before=style.before||m.before;
-        const after=style.after||m.after;
         const gallery=m.gallery?.length?`<section class="detail-block"><div class="detail-subhead"><p class="mono">Vehicle gallery</p><h3>${m.name}</h3></div><div class="vehicle-gallery-host"></div></section>`:'';
         const overview=style.kitOverview?`<section class="detail-block"><div class="detail-subhead"><p class="mono">Kit overview</p><h3>${style.name}</h3></div><div class="kit-overview-frame"><img class="kit-overview-image" src="${style.kitOverview}" alt="${style.name} complete product overview" loading="lazy"></div></section>`:'';
         const components=`<section class="detail-block"><div class="detail-subhead"><p class="mono">Components</p><h3>Available separately or as a full kit</h3></div><div class="component-grid">${style.components.map(component=>`<div class="component"><img src="${component[1]}" alt="${component[0]} on YOFER ${m.name}" loading="lazy"><span>${component[0]}</span></div>`).join('')}</div></section>`;
         const specifications=`<section class="detail-block"><div class="detail-subhead"><p class="mono">Product parameters</p><h3>Fitment and supply</h3></div><div class="detail-grid"><div class="detail-list"><div class="detail-item"><span>Material</span><span>PP</span></div><div class="detail-item"><span>Fitment</span><span>${m.name} ${m.year}</span></div><div class="detail-item"><span>MOQ</span><span>Contact for details</span></div></div><div class="detail-list"><div class="detail-item"><span>Lead time</span><span>Confirm with sales</span></div><div class="detail-item"><span>Packaging</span><span>Export carton</span></div><div class="detail-item"><span>Customization</span><span>Discuss with YOFER</span></div></div></div></section>`;
-        const comparison=before&&after?`<section class="detail-block"><div class="detail-subhead"><p class="mono">Before / After</p><h3>Stock to YOFER</h3></div><div class="compare-shell"><img src="${before}" alt="${m.brand} ${m.name} before YOFER body kit installation"><div class="compare-after"><img src="${after}" alt="${m.brand} ${m.name} after YOFER body kit installation"></div><span class="compare-label after">AFTER / YOFER KIT</span><span class="compare-label before">BEFORE / STOCK</span><input class="compare-range" type="range" min="10" max="90" value="52" aria-label="Compare ${m.name} before and after images"><span class="compare-handle" aria-hidden="true">↔</span></div><p class="support-note">Installation support available on request.</p></section>`:'';
+        const comparison=leadHint?'':modelComparison(m,style);
         return `<div class="style-panel ${index===0?'active':''}" data-panel="${index}" data-model="${m.slug}">${m.comparisonOnly?comparison:`${gallery}${overview}${components}${specifications}${comparison}`}</div>`;
       }).join('');
       styleNav.querySelectorAll('.style-btn').forEach(button=>button.addEventListener('click',()=>{
@@ -1333,7 +1355,7 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
         button.classList.add('active');
         document.querySelector(`#stylePanels [data-panel="${button.dataset.style}"]`)?.classList.add('active');
       }));
-      initAllCompares(document.getElementById('stylePanels'));
+      initAllCompares(document.querySelector('#modelView .model-detail-section'));
     }
     function initCompare(shell){
       if(!shell||shell.dataset.compareReady)return;
