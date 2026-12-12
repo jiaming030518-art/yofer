@@ -617,7 +617,7 @@ section{position:relative}
 #modelView .detail-item span:last-child{color:var(--ink-2);text-align:right;overflow-wrap:anywhere}
 #modelView .support-note{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);
   color:var(--ink-2);font-size:.875rem}
-#modelLeadComparison:not(:empty){margin-bottom:var(--s-3)}
+#modelLeadComparison:not(:empty){max-width:clamp(640px,80vw,1000px);margin:0 auto var(--s-3)}
 #modelLeadComparison .support-note{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
 #modelView .compare-shell{width:100%;margin:0;background:var(--recess);border:1px solid var(--frame)}
 #modelView .compare-shell>img,#modelView .compare-after img{object-fit:cover}
