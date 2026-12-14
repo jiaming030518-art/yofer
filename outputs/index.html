@@ -580,28 +580,7 @@ section{position:relative}
   80%,to{opacity:1;transform:none}
 }
 #modelView{overflow:clip}
-#modelView .model-hero{padding:54px 0 58px;background:var(--ink);color:#fff}
-#modelView .model-hero-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
-  gap:54px;align-items:center}
-#modelView .model-heading{min-width:0}
-#modelView .back-link{display:inline-flex;margin-bottom:26px;font-size:.72rem;
-  font-family:"DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;
-  text-decoration:underline;text-underline-offset:5px;color:rgba(255,255,255,.7)}
-#modelView .back-link:hover{color:var(--accent)}
-#modelView .model-hero h1{max-width:100%;margin:12px 0 0;font-size:clamp(2.4rem,4.2vw,4.2rem);
-  line-height:1.05;letter-spacing:-.045em;font-weight:600;text-transform:uppercase;overflow-wrap:anywhere}
-#modelView .model-heading>.mono{color:rgba(255,255,255,.78)}
-#modelView .model-kit-name{margin:18px 0 0;color:#fff;
-  font-family:"DM Mono",monospace;font-size:clamp(.78rem,1.15vw,1rem);
-  letter-spacing:.08em;text-transform:uppercase}
-#modelView .model-meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:27px}
-#modelView .model-meta .tag{border:1px solid rgba(255,255,255,.3);padding:8px 12px;
-  font-size:.75rem}
-#modelView .model-image{width:100%;height:auto;aspect-ratio:var(--media);overflow:hidden;
-  background:var(--recess);border:1px solid rgba(255,255,255,.16)}
-#modelView .model-image img{width:100%;height:100%;object-fit:contain;
-  object-position:center 54%;filter:saturate(.82)}
-#modelView .model-detail-section{padding:104px 0}
+#modelView .model-detail-section{padding:64px 0 104px}
 #modelView .detail-block{margin-top:var(--s-3);padding:0}
 #modelView .detail-block:first-child{margin-top:0}
 #modelView .detail-subhead{display:flex;align-items:flex-end;justify-content:space-between;
@@ -621,11 +600,7 @@ section{position:relative}
 #modelLeadComparison .support-note{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
 #modelView .compare-shell{width:100%;margin:0;background:var(--recess);border:1px solid var(--frame)}
 #modelView .compare-shell>img,#modelView .compare-after img{object-fit:cover}
-#modelView[data-mode="comparison-only"] .model-image,
-#modelView[data-mode="comparison-only"] .model-kit-name,
-#modelView[data-mode="comparison-only"] .model-meta,
 #modelView[data-mode="comparison-only"] .model-detail-section>.container>.section-head{display:none}
-#modelView[data-mode="comparison-only"] .model-hero-grid{display:block}
 #modelView .style-nav{display:flex;gap:8px;margin:0 0 34px}
 #modelView .style-nav[hidden]{display:none}
 #modelView .style-btn{min-height:44px;padding:10px 16px;border:1px solid var(--line);
@@ -711,7 +686,6 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
   .statement-copy .intro-statement,.statement-copy .intro-copy{max-width:100%}
   .platform-feature{grid-template-columns:1fr}
   .person-grid{grid-template-columns:minmax(0,240px) minmax(0,1fr)}
-  #modelView .model-hero-grid{grid-template-columns:1fr;gap:32px}
   #modelView .component-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   #catalogView .brand-catalog-card{grid-template-columns:190px 1fr}
 }
@@ -788,8 +762,6 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
   .case-study .kit-caption span:last-child{display:none}
   .statement-image{aspect-ratio:4/3}
   .model-card img,.built .thumb img{min-height:0}
-  #modelView .model-hero{padding:34px 0 40px}
-  #modelView .model-hero h1{font-size:clamp(1.9rem,9vw,2.6rem)}
   #modelView .model-detail-section{padding:70px 0}
   #modelView .detail-subhead{display:grid;gap:7px;margin-bottom:15px}
   #modelView .detail-subhead :is(h2,h3){text-align:left}
@@ -1070,18 +1042,6 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
   </div></section></div>
 
   <div class="page-view" id="modelView">
-    <section class="model-hero"><div class="container">
-      <a class="back-link" href="#catalog" data-route="catalog">← Back to catalog</a>
-      <div class="model-hero-grid">
-        <div class="model-heading">
-          <p class="mono" id="modelBrand"></p>
-          <h1 id="modelName"></h1>
-          <p class="model-kit-name" id="modelKitName"></p>
-          <div class="model-meta" id="modelMeta"></div>
-        </div>
-        <div class="model-image"><img id="modelMainImage" alt=""></div>
-      </div>
-    </div></section>
     <section class="model-detail-section"><div class="container">
       <div id="modelLeadComparison"></div>
       <div class="section-head">
@@ -1330,12 +1290,6 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
       const styles=m.styles||[{name:'Current development',components:[['Full view',m.image]]}];
       document.getElementById('modelView').dataset.mode=m.comparisonOnly?'comparison-only':'full';
       state.model=m;
-      document.getElementById('modelBrand').textContent=`${m.brand} / ${m.type}`;
-      document.getElementById('modelName').textContent=m.name;
-      document.getElementById('modelKitName').textContent=m.kitName||styles[0].name;
-      document.getElementById('modelMainImage').src=m.image;
-      document.getElementById('modelMainImage').alt=`YOFER ${m.brand} ${m.name}`;
-      document.getElementById('modelMeta').innerHTML=`<span class="tag">${m.year}</span><span class="tag">${m.type}</span><span class="tag">${styles.length} styling option${styles.length>1?'s':''}</span>`;
       const styleNav=document.getElementById('styleNav');
       styleNav.hidden=styles.length<=1;
       styleNav.innerHTML=styles.length>1?styles.map((style,index)=>`<button class="style-btn ${index===0?'active':''}" type="button" data-style="${index}">Style ${String.fromCharCode(65+index)}</button>`).join(''):'';
