@@ -297,7 +297,7 @@ section{position:relative}
 .statement-copy .intro-copy{color:var(--ink-2);margin:0;max-width:36ch;font-size:1rem;line-height:1.75}
 /* ------------------------------------------------------- platform index */
 .featured{padding:var(--s-4) 0}
-.program-strip{--program-duration:.52s;--program-ease:cubic-bezier(.2,.72,.25,1);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 12px}
+.program-strip{--program-duration:1s;--program-ease:cubic-bezier(.455,.03,.515,.955);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 12px}
 .program-option{display:block;min-width:0;color:var(--ink-2)}
 .program-option:is(:hover,:focus-visible),.program-option[data-open]{color:var(--ink)}
 .program-shot{position:relative;display:block;overflow:hidden;aspect-ratio:4/3;background:var(--recess)}
@@ -310,9 +310,10 @@ section{position:relative}
 .program-option:first-child{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column}
 .program-option:first-child .program-shot{flex:1;aspect-ratio:auto}
 @media(min-width:1200px) and (hover:hover){
-  .program-strip{--panel-h:clamp(248px,20.5vw,384px);--slash:calc(var(--panel-h) * .653);--end:calc(var(--slash) / 2 - 12px);display:flex;gap:0;overflow:hidden;
+  .program-strip{--panel-h:clamp(248px,20.5vw,384px);--slash:calc(var(--panel-h) * .653);--end:calc(var(--slash) / 2 - 12px);container-type:inline-size;display:flex;gap:0;overflow:hidden;
     margin-inline:calc(-1 * min(2vw,32px))}
-  .program-strip .program-option{display:block;flex:1 1 0;pointer-events:none;margin-right:calc(12px - var(--slash));transition:flex-grow var(--program-duration) var(--program-ease)}
+  /* Use the settled open width so the image does not chase a moving percentage target. */
+  .program-strip .program-option{--open-width:calc((100cqw + 4 * (var(--slash) - 12px) + var(--end)) * 2.6 / 6.6);display:block;flex:1 1 0;pointer-events:none;margin-right:calc(12px - var(--slash));transition:flex-grow var(--program-duration) var(--program-ease)}
   .program-strip .program-option:last-child{margin-right:calc(-1 * var(--end))}
   .program-strip .program-option[data-open]{flex-grow:2.6}
   .program-strip .program-shot{height:var(--panel-h);aspect-ratio:auto;pointer-events:auto;clip-path:polygon(var(--slash) 0,100% 0,calc(100% - var(--slash)) 100%,0 100%)}
@@ -323,15 +324,14 @@ section{position:relative}
     top:calc(var(--panel-h) * (.91 - var(--tire-line) * var(--photo-scale)));left:calc(var(--slash) * .43);
     transform:translateX(-13%);transition:left var(--program-duration) var(--program-ease),transform var(--program-duration) var(--program-ease);
     mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-  .program-option[data-open] img{left:calc((100% - var(--open-edge,0px)) * .5);transform:translateX(-50%)}
+  .program-option[data-open] img{left:calc((var(--open-width) - var(--open-edge,0px)) * .5);transform:translateX(-50%)}
   .program-option:first-child{--open-edge:var(--slash)}
-  .program-option:first-child img{left:calc(var(--slash) * .14)}
-  .program-option:first-child[data-open] img{left:calc((100% - var(--open-edge)) * .5)}
+  .program-option:first-child:not([data-open]) img{left:calc(var(--slash) * .14)}
   .program-option:last-child{--open-edge:var(--end)}
   .program-layer--muted{display:block;filter:grayscale(1) brightness(.78);transition:filter .45s}
   .program-option:not([data-open]):hover .program-layer--muted{filter:grayscale(.3) brightness(.92)}
-  .program-layer--color{opacity:0;transition:opacity .18s ease-out}
-  .program-option[data-open] .program-layer--color{opacity:1;transition:opacity .34s ease-out .1s}
+  .program-layer--color{opacity:0;transition:opacity var(--program-duration) var(--program-ease)}
+  .program-option[data-open] .program-layer--color{opacity:1}
   .program-label{pointer-events:auto;padding:14px 8px 7px 2px;max-width:calc(100% - var(--slash) + 12px);opacity:.67;transition:opacity .45s}
   .program-option:last-child .program-label{max-width:calc(100% - var(--end))}
   .program-option[data-open] .program-label{opacity:1}
