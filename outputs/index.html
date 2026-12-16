@@ -183,10 +183,10 @@ button,.btn,.button-primary,.button-secondary,.whatsapp-btn,.floating-wa,
   align-items:start;gap:24px clamp(24px,4vw,64px);padding-block:28px 34px}
 .catalog-brand h3{display:flex;align-items:center;gap:14px;margin:0 0 8px;font-size:1.125rem;line-height:1.3;font-weight:800}
 .catalog-brand-name{transform-origin:left center}
-.catalog-brand h3:hover .catalog-brand-name{color:var(--catalog-hover-blue)}
+.catalog-brand .catalog-brand-name:is(:hover,:focus-visible){color:var(--catalog-hover-blue)}
 @media(prefers-reduced-motion:no-preference){
   .catalog-brand-name{transition:color .3s ease-out,transform .3s ease-out}
-  .catalog-brand h3:hover .catalog-brand-name{transform:scale(1.055)}
+  .catalog-brand .catalog-brand-name:is(:hover,:focus-visible){transform:scale(1.055)}
 }
 .catalog-brand h3::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.22)}
 .catalog-models{display:grid;gap:0;list-style:none;margin:0;padding:0}
@@ -559,6 +559,7 @@ section{position:relative}
 /* ------------------------------------------------------------ model detail */
 .page-view{display:none}
 .page-view.active{display:block}
+#brandView{min-height:calc(100svh - 107px)}
 
 /* Keep the shared controls still while the route snapshots overlap. */
 .topbar{view-transition-name:route-topbar}
@@ -1038,6 +1039,7 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
     </div>
   </div></section></div>
 
+  <div class="page-view" id="brandView"></div>
   <div class="page-view" id="platformView"><section class="sec"><div class="container" id="platformContent"></div></section></div>
   <div class="page-view" id="modelView">
     <section class="model-detail-section"><div class="container">
@@ -1139,7 +1141,7 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
       ...media,styles:[{name:'Before / After',components:[]}]
     }}
     const catalog = [
-      {brand:'Tesla',models:[
+      {brand:'Tesla',brandSlug:'tesla',models:[
         {slug:'tesla-model-y-2020-2024',name:'Model Y',year:'2020-2024'},
         {slug:'tesla-model-y-juniper',name:'Model Y Juniper',year:'2025+',image:img.hero,type:'Full Body Kit',hasDetail:true,kitName:'Dragon Flame PRO',
           leadComparisonHint:['Drag to see how the YOFER front lip changes the lower edge of the bumper.','左右拖动，对比原厂前保险杠下沿与加装 YOFER 前唇后的轮廓。'],
@@ -1150,20 +1152,20 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
         {slug:'tesla-model-x-2016-2020',name:'Model X',year:'2016-2020',image:productMedia.modelX.after,type:'Exterior Body Kit',hasDetail:true,kitName:'YOFER Exterior Kit',before:productMedia.modelX.before,after:productMedia.modelX.after,gallery:productMedia.modelX.gallery,styles:[{name:'YOFER Exterior Kit',components:productMedia.modelX.components}]},
         {slug:'tesla-model-s-2016-2020',name:'Model S',year:'2016-2020'}
       ]},
-      {brand:'Honda',models:[
+      {brand:'Honda',brandSlug:'honda',models:[
         {slug:'honda-accord-2018-2022',name:'CV Accord',year:'2018-2022'},
         {slug:'honda-accord-2023-2026',name:'CY Accord',year:'2023-2026'},
         {slug:'honda-civic-2022-2024',name:'FE Civic',year:'2022+',kits:[]},
         {slug:'honda-cr-v',name:'CR-V',year:''},
         {slug:'honda-odyssey',name:'Odyssey',year:''}
       ]},
-      {brand:'Toyota',models:[
+      {brand:'Toyota',brandSlug:'toyota',models:[
         {slug:'toyota-camry-2018-2020',name:'XV70 Camry',year:'2018-2024',kits:[]},
         {slug:'toyota-9th-camry-2025',name:'XV80 Camry',year:'2025+',image:'assets/toyota-9th-camry-2025-comparison-after.webp',type:'Exterior Styling Kit',hasDetail:true,kitName:'YOFER Exterior Kit',before:productMedia.camry9th.before,after:productMedia.camry9th.after,styles:[{name:'YOFER Exterior Kit',components:productMedia.camry9th.components,...comparisonMedia('toyota-9th-camry-2025')}]},
         {slug:'toyota-gr86',name:'GR86',year:''},
         {slug:'toyota-corolla-hatchback',name:'Corolla Hatchback',year:''}
       ]},
-      {brand:'Zeekr',models:[
+      {brand:'Zeekr',brandSlug:'zeekr',models:[
         {slug:'zeekr-001',name:'001',year:'',...comparisonModel('zeekr-001')},
         {slug:'zeekr-009',name:'009',year:'',...comparisonModel('zeekr-009')},
         {slug:'zeekr-x',name:'X',year:'',...comparisonModel('zeekr-x')},
@@ -1172,18 +1174,18 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
         {slug:'zeekr-9x',name:'9X',year:''},
         {slug:'zeekr-8x',name:'8X',year:''}
       ]},
-      {brand:'Li Auto',models:[
+      {brand:'Li Auto',brandSlug:'li-auto',models:[
         {slug:'li-auto-l6',name:'Li Auto L6',year:''},
         {slug:'li-auto-l7',name:'Li Auto L7',year:''},
         {slug:'li-auto-l9',name:'Li Auto L9',year:''}
       ]},
-      {brand:'Xpeng',labelZh:'小鹏',models:[
+      {brand:'Xpeng',brandSlug:'xpeng',labelZh:'小鹏',models:[
         {slug:'xpeng-x9',name:'X9',year:''}
       ]},
-      {brand:'Subaru',labelZh:'斯巴鲁',models:[
+      {brand:'Subaru',brandSlug:'subaru',labelZh:'斯巴鲁',models:[
         {slug:'subaru-brz',name:'BRZ',year:''}
       ]},
-      {brand:'Xiaomi',models:[
+      {brand:'Xiaomi',brandSlug:'xiaomi',models:[
         {slug:'xiaomi-yu7',name:'YU7',year:'',...comparisonModel('xiaomi-yu7')}
       ]}
     ];
@@ -1547,6 +1549,7 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
     history.scrollRestoration='manual';
     function routeView(hash){
       const route=hash==='#wechatQR'?'contact':hash.slice(1).split('=')[0];
+      if(route==='brand'&&!catalog.some(brand=>hash===`#brand=${brand.brandSlug}`))return document.getElementById('catalogView');
       return document.getElementById(`${route}View`)||document.getElementById('homeView');
     }
     function showRoute(fromLink){
@@ -1598,7 +1601,7 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
       initScrollAnimations(activeView);
       setCatalogOpen(false);
       setMobileNav(false);
-      const activeRoute=isModel||activeView.id==='platformView'?'catalog':activeView.id.replace('View','');
+      const activeRoute=isModel||['platformView','brandView'].includes(activeView.id)?'catalog':activeView.id.replace('View','');
       [...desktopNavLinks,...mobileNav.querySelectorAll('[data-route]')].forEach(link=>{
         if(link.dataset.route===activeRoute)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
       });
@@ -1664,7 +1667,7 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
     });
     catalogDesktop.addEventListener('change',()=>setCatalogOpen(false));
     function renderCatalogMenu(){
-      const columns=catalog.map(brand=>`<section class="catalog-brand"><h3><span class="catalog-brand-name">${catalogBrandLabel(brand)}</span></h3><ul class="catalog-models">${brand.models.map(model=>{
+      const columns=catalog.map(brand=>`<section class="catalog-brand"><h3><a class="catalog-brand-name" href="#brand=${brand.brandSlug}" data-route="brand" data-slug="${brand.brandSlug}">${catalogBrandLabel(brand)}</a></h3><ul class="catalog-models">${brand.models.map(model=>{
         const label=model.name;
         return `<li>${catalogRoute(model)?`<a class="catalog-model-item" ${catalogLinkAttrs(model)}>${label}</a>`:`<span class="catalog-model-item">${label}</span>`}</li>`;
       }).join('')}</ul></section>`).join('');
