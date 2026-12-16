@@ -56,7 +56,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 a,button{transition-property:color,background-color,border-color,transform,box-shadow;
   transition-duration:.2s;transition-timing-function:ease}
 button,.btn,.button-primary,.button-secondary,.whatsapp-btn,.floating-wa,
-.catalog-brand,.catalog-brand::before,.hero-strip button strong{
+.hero-strip button strong{
   transition-duration:.3s;transition-timing-function:ease-out}
 
 /* ---------------------------------------------------------------- primitives */
@@ -165,37 +165,31 @@ button,.btn,.button-primary,.button-secondary,.whatsapp-btn,.floating-wa,
 .menu-toggle[aria-expanded="true"] .menu-toggle-icon::after{transform:rotate(-45deg)}
 .menu-toggle[aria-expanded="true"] .menu-toggle-icon span{opacity:0;transform:scaleX(.35)}
 
+#platformView .platform-back{display:inline-block;margin-bottom:24px;color:var(--accent-ink);text-decoration:underline;text-underline-offset:4px}
+#platformView h1{margin:8px 0;font-size:var(--t-section);line-height:1.1;overflow-wrap:anywhere}
+#platformView .platform-intro{margin-bottom:var(--s-2)}
+#platformView .platform-intro p{margin:0;color:var(--ink-2)}
+#platformView .platform-kits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--s-2)}
+#platformView .platform-empty{border-top:1px solid var(--line);padding-top:var(--s-2)}
+
 /* ------------------------------------------------------------- catalog menu */
-.catalog-shell{position:relative;display:flex;align-items:center}
-.catalog-menu{display:none;position:absolute;left:50%;top:calc(100% + 18px);
-              transform:translateX(-50%);width:min(880px,calc(100vw - 32px));
-              padding:14px;gap:12px;background:var(--ink);color:#fff;
-              border:1px solid rgba(84,120,154,.36);
-              box-shadow:0 26px 70px rgba(0,0,0,.34);
-              grid-template-columns:repeat(3,minmax(0,1fr))}
-.catalog-menu.open{display:grid}
-.catalog-brand{position:relative;min-height:94px;padding:20px;
-               background:linear-gradient(135deg,#202020 0%,#101010 100%);
-               border:1px solid rgba(255,255,255,.13);color:#fff;overflow:hidden;
-               cursor:pointer;transition-property:transform,border-color,box-shadow}
-.catalog-brand:before{content:"";position:absolute;top:0;left:0;width:26px;height:2px;
-                      background:var(--accent);transform:scaleX(0);transform-origin:left;
-                      transition-property:transform}
-.catalog-brand h4{position:relative;z-index:1;margin:0;font-size:1rem;letter-spacing:-.025em}
-.catalog-brand:hover,.catalog-brand.active{background:linear-gradient(135deg,#292929 0%,#171717 100%);
-  border-color:var(--accent);transform:translateY(-2px);box-shadow:0 10px 20px rgba(0,0,0,.23)}
-.catalog-brand:hover:before,.catalog-brand.active:before{transform:scaleX(1)}
-.catalog-models{display:none;position:relative;z-index:1;gap:0;margin-top:16px;
-                padding-top:12px;border-top:1px solid rgba(255,255,255,.17)}
-.catalog-brand.active .catalog-models{display:grid}
-.catalog-models button,.catalog-model-item{display:block;width:100%;padding:8px 0;
-  border-bottom:1px solid rgba(255,255,255,.15);font-size:.73rem;line-height:1.35;
-  text-align:left;color:#fff}
-.catalog-model-item{color:rgba(255,255,255,.72);cursor:default}
-.catalog-models button:last-child,.catalog-model-item:last-child{border-bottom:0}
-.catalog-models button span{float:right;color:var(--accent)}
-.catalog-models button{transition-property:padding-left,color}
-.catalog-models button:hover{padding-left:6px;color:var(--accent)}
+.catalog-shell{display:flex;align-items:center}
+.catalog-shell:has(.catalog-menu.open) .catalog-trigger::after{content:"";position:absolute;top:100%;left:0;right:0;height:24px}
+.catalog-menu{display:none;position:fixed;inset:100% 0 auto;background:var(--ink);color:var(--surface);
+  max-height:calc(100dvh - 108px);overflow:auto;overscroll-behavior:contain;
+  border-top:1px solid var(--accent);box-shadow:0 16px 30px rgba(16,16,16,.18)}
+.catalog-menu.open{display:block}
+.catalog-menu-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  align-items:start;gap:24px clamp(24px,4vw,64px);padding-block:28px 34px}
+.catalog-brand h3{display:flex;align-items:center;gap:14px;margin:0 0 8px;font-size:1rem}
+.catalog-brand h3::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.22)}
+.catalog-models{display:grid;gap:0;list-style:none;margin:0;padding:0}
+.catalog-model-item{display:grid;justify-items:start;gap:0;padding:5px 0;line-height:1.35;color:#c8c8c8}
+.catalog-menu a.catalog-model-item:is(:hover,:focus-visible){color:#fff;text-decoration:underline;text-underline-offset:3px}
+.catalog-menu a:focus-visible{outline-color:#a9c4de;outline-offset:2px}
+.catalog-menu-footer{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.22);padding-top:14px}
+.catalog-menu-footer a{color:var(--surface)}
+.catalog-menu-footer a:hover{text-decoration:underline;text-underline-offset:4px}
 
 /* ---------------------------------------------------------------- mobile nav */
 .mobile-nav{display:none}
@@ -711,7 +705,6 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
     font-size:.84rem;color:var(--ink)}
   .mobile-nav a[aria-current="page"]{background:var(--paper);color:var(--accent-ink);font-weight:700}
   .mobile-nav>*:last-child{border-bottom:0}
-  .catalog-menu{left:auto;right:0;transform:none;grid-template-columns:repeat(2,minmax(0,1fr))}
   #catalogView .catalog-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:720px){
@@ -728,8 +721,6 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
   #catalogView .brand-catalog-card{grid-template-columns:1fr;gap:18px;padding:26px 0}
   #catalogView .brand-catalog-list{grid-template-columns:1fr}
   .qr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .catalog-menu{grid-template-columns:1fr;padding:10px}
-  .catalog-brand{padding:17px;min-height:76px}
   #catalogView .catalog-toolbar{display:grid;gap:14px;align-items:start}
   #catalogView .catalog-filters{justify-content:flex-start;flex-wrap:wrap;gap:4px}
   #catalogView .catalog-filter{flex:0 0 auto}
@@ -844,8 +835,8 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
   <nav class="nav-links" aria-label="Main navigation">
     <a href="#home" data-route="home">Home</a>
     <div class="catalog-shell">
-      <a class="catalog-trigger" id="catalogTrigger" href="#catalog" data-route="catalog">Product Catalog <span aria-hidden="true">↗</span></a>
-      <div class="catalog-menu" id="catalogMenu" hidden></div>
+      <a class="catalog-trigger" id="catalogTrigger" href="#catalog" data-route="catalog" aria-controls="catalogMenu" aria-expanded="false">Product Catalog <span aria-hidden="true">↗</span></a>
+      <div class="catalog-menu" id="catalogMenu" data-lenis-prevent hidden></div>
     </div>
     <a href="#about" data-route="about">About Me</a>
     <a href="#company" data-route="company">Company</a>
@@ -1041,6 +1032,7 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
     </div>
   </div></section></div>
 
+  <div class="page-view" id="platformView"><section class="sec"><div class="container" id="platformContent"></div></section></div>
   <div class="page-view" id="modelView">
     <section class="model-detail-section"><div class="container">
       <div id="modelLeadComparison"></div>
@@ -1148,20 +1140,20 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
           before:productMedia.modelYJuniper.before,after:productMedia.modelYJuniper.after,gallery:productMedia.modelYJuniper.gallery,styles:[{name:'Dragon Flame PRO',kitOverview:img.kitOverview,components:[['Front Lip',img.frontLip],['Side Skirts',img.sideSkirts],['Rear Lip',img.rearLip],['Rear Spoiler',img.rearSpoiler]]}]},
         {slug:'tesla-model-y-l',name:'Model Y L',year:''},
         {slug:'tesla-model-3-2019-2022',name:'Model 3',year:'2019-2022'},
-        {slug:'tesla-model-3-2023-2026',name:'Model 3',year:'2023-2026',...comparisonModel('tesla-model-3-2023-2026')},
+        {slug:'tesla-model-3-2023-2026',name:'Model 3 Highland',year:'2023-2026',...comparisonModel('tesla-model-3-2023-2026')},
         {slug:'tesla-model-x-2016-2020',name:'Model X',year:'2016-2020',image:productMedia.modelX.after,type:'Exterior Body Kit',hasDetail:true,kitName:'YOFER Exterior Kit',before:productMedia.modelX.before,after:productMedia.modelX.after,gallery:productMedia.modelX.gallery,styles:[{name:'YOFER Exterior Kit',components:productMedia.modelX.components}]},
         {slug:'tesla-model-s-2016-2020',name:'Model S',year:'2016-2020'}
       ]},
       {brand:'Honda',models:[
-        {slug:'honda-accord-2018-2022',name:'Accord',year:'2018-2022'},
-        {slug:'honda-accord-2023-2026',name:'Accord',year:'2023-2026'},
-        {slug:'honda-civic-2022-2024',name:'Civic',year:'2022-2024'},
-        {slug:'honda-civic-2025',name:'Civic',year:'2025+'}
+        {slug:'honda-accord-2018-2022',name:'CV Accord',year:'2018-2022'},
+        {slug:'honda-accord-2023-2026',name:'CY Accord',year:'2023-2026'},
+        {slug:'honda-civic-2022-2024',name:'FE Civic',year:'2022+',kits:[]}
       ]},
       {brand:'Toyota',models:[
-        {slug:'toyota-camry-2018-2020',name:'Camry',year:'2018-2020'},
-        {slug:'toyota-camry-2021-2024',name:'Camry',year:'2021-2024'},
-        {slug:'toyota-9th-camry-2025',name:'9th Camry',year:'2025+',image:'assets/toyota-9th-camry-2025-comparison-after.webp',type:'Exterior Styling Kit',hasDetail:true,kitName:'YOFER Exterior Kit',before:productMedia.camry9th.before,after:productMedia.camry9th.after,styles:[{name:'YOFER Exterior Kit',components:productMedia.camry9th.components,...comparisonMedia('toyota-9th-camry-2025')}]}
+        {slug:'toyota-camry-2018-2020',name:'XV70 Camry',year:'2018-2024',kits:[]},
+        {slug:'toyota-gr86',name:'GR86',year:''},
+        {slug:'toyota-corolla-hatchback',name:'Corolla Hatchback',year:''},
+        {slug:'toyota-9th-camry-2025',name:'XV80 Camry',year:'2025+',image:'assets/toyota-9th-camry-2025-comparison-after.webp',type:'Exterior Styling Kit',hasDetail:true,kitName:'YOFER Exterior Kit',before:productMedia.camry9th.before,after:productMedia.camry9th.after,styles:[{name:'YOFER Exterior Kit',components:productMedia.camry9th.components,...comparisonMedia('toyota-9th-camry-2025')}]}
       ]},
       {brand:'Zeekr',models:[
         {slug:'zeekr-009',name:'009',year:'',...comparisonModel('zeekr-009')},
@@ -1169,12 +1161,19 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
         {slug:'zeekr-7x',name:'7X',year:'',...comparisonModel('zeekr-7x')},
         {slug:'zeekr-007-gt',name:'007 GT',year:'',hasDetail:true,comparisonOnly:true,type:'Before / After',image:'assets/zeekr-007-gt-after.webp',before:'assets/zeekr-007-gt-before.webp',after:'assets/zeekr-007-gt-after.webp',styles:[{name:'Before / After',components:[]}]},
         {slug:'zeekr-x',name:'X',year:'',...comparisonModel('zeekr-x')},
+        {slug:'zeekr-8x',name:'8X',year:''},
         {slug:'zeekr-9x',name:'9X',year:''}
       ]},
       {brand:'Li Auto',models:[
         {slug:'li-auto-l6',name:'Li Auto L6',year:''},
         {slug:'li-auto-l7',name:'Li Auto L7',year:''},
         {slug:'li-auto-l9',name:'Li Auto L9',year:''}
+      ]},
+      {brand:'Xpeng',labelZh:'小鹏',models:[
+        {slug:'xpeng-x9',name:'Xpeng X9',year:''}
+      ]},
+      {brand:'Subaru',labelZh:'斯巴鲁',models:[
+        {slug:'subaru-brz',name:'BRZ',year:''}
       ]},
       {brand:'Xiaomi',models:[
         {slug:'xiaomi-yu7',name:'YU7',year:'',...comparisonModel('xiaomi-yu7')}
@@ -1186,8 +1185,8 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
     let lenis=null;
     let scrollAnimationContext=null;
     const t=(en,zh)=>state.lang==='en'?en:zh;
-    function allCatalogModels(){return catalog.flatMap(b=>b.models.map(m=>({...m,brand:b.brand})))}
-    function allModels(){return allCatalogModels().filter(m=>m.hasDetail)}
+    function allCatalogModels(){return catalog.flatMap(b=>b.models.map(m=>({...m,brand:b.brand,labelZh:b.labelZh})))}
+    function allModels(){return allCatalogModels().flatMap(model=>[model,...platformProducts(model)]).filter(model=>model.hasDetail)}
     // Only add a homepage slide after the site owner explicitly approves that model.
     const approvedHeroSlugs=['tesla-model-y-juniper'];
     const heroModels=allModels();
@@ -1234,25 +1233,44 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
     function setSlide(index){state.slide=index;renderHero()}
     function modelCard(m){return `<article class="model-card"><img src="${m.image}" alt="YOFER ${m.brand} ${m.name} body kit"><div class="model-card-body"><p class="mono">${m.brand}</p><h3>${m.name}</h3><p>${m.year} · ${m.type}</p><a class="card-link" href="#model=${m.slug}" data-route="model" data-slug="${m.slug}">${t('View model','查看车型')} ↗</a></div></article>`}
     function catalogBrandCard(brand){const modelCount=brand.models.length;const entries=brand.models.map(model=>{const meta=model.year?`<small>${model.year}</small>`:'';const inner=`<span><strong>${model.name}</strong>${meta}</span>`;return model.hasDetail?`<a class="brand-catalog-model ready" href="#model=${model.slug}" data-route="model" data-slug="${model.slug}">${inner}<b>View details <span aria-hidden="true">&#8599;</span></b></a>`:`<div class="brand-catalog-model">${inner}<b class="soon">Photos coming</b></div>`}).join('');return `<article class="brand-catalog-card"><div class="brand-catalog-head"><p class="mono">Brand / ${brand.brand}</p><h3>${brand.brand}</h3><span>${modelCount} vehicle model${modelCount===1?'':'s'}${brand.models.some(m=>m.hasDetail)?'':' \u00b7 available on request'}</span></div><div class="brand-catalog-list">${entries}</div></article>`}
-    function platformBrand(brand){const ready=brand.models.filter(m=>m.hasDetail).length;return `<div class="platform-brand"><h3>${brand.brand}<small>${brand.models.length} model${brand.models.length>1?'s':''}${ready?` \u00b7 ${ready} with details`:' \u00b7 available on request'}</small></h3><div class="platform-models">${brand.models.map(model=>{const label=`${model.name}${model.year?` ${model.year}`:''}`;return model.hasDetail?`<a href="#model=${model.slug}" data-route="model" data-slug="${model.slug}">${label} \u2197</a>`:`<span>${label}</span>`}).join('')}</div></div>`}
+    function platformBrand(brand){const ready=brand.models.filter(m=>m.hasDetail).length;return `<div class="platform-brand"><h3>${brand.brand}<small>${brand.models.length} model${brand.models.length>1?'s':''}${ready?` \u00b7 ${ready} with details`:' \u00b7 available on request'}</small></h3><div class="platform-models">${brand.models.map(model=>{const label=`${model.name}${model.year?` ${model.year}`:''}`;return catalogRoute(model)?`<a ${catalogLinkAttrs(model)}>${label} \u2197</a>`:`<span>${label}</span>`}).join('')}</div></div>`}
+    const catalogBrandLabel=brand=>t(brand.brand,brand.labelZh||brand.brand);
+    const catalogYear=model=>model.year.replace('-', '–');
+    const catalogRoute=model=>Array.isArray(model.kits)?'platform':model.hasDetail?'model':'';
+    function catalogLinkAttrs(model){
+      const route=catalogRoute(model);
+      return `href="#${route}=${model.slug}" data-route="${route}" data-slug="${model.slug}"`;
+    }
+    function platformProducts(model){
+      return (model.kits||[]).map(kit=>({...model,...kit,name:model.name,hasDetail:true}));
+    }
+    function renderPlatform(slug){
+      const model=allCatalogModels().find(item=>item.slug===slug&&Array.isArray(item.kits));
+      const host=document.getElementById('platformContent');
+      const back=`<a class="platform-back" href="#catalog" data-route="catalog">← ${t('Product Catalog','产品目录')}</a>`;
+      if(!model){host.innerHTML=`${back}<h1>${t('Vehicle not found','未找到车型')}</h1>`;bindRoute(host.querySelector('a'));return}
+      const kits=platformProducts(model);
+      const cards=kits.map(kit=>`<article class="model-card"><a href="#model=${kit.slug}" data-route="model" data-slug="${kit.slug}"><img src="${kit.image}" alt="${kit.kitName||kit.name}" loading="lazy"><div class="model-card-body"><h3>${kit.kitName||kit.name}</h3>${kit.year?`<p>${catalogYear(kit)}</p>`:''}<span class="card-link">${t('View kit','查看套件')} ↗</span></div></a></article>`).join('');
+      host.innerHTML=`${back}<div class="platform-intro"><p class="mono">${catalogBrandLabel(model)}</p><h1>${model.name}</h1>${model.year?`<p>${catalogYear(model)}</p>`:''}</div>${cards?`<h2>${t('Body kits','改装套件')}</h2><div class="platform-kits">${cards}</div>`:`<div class="platform-empty"><p>${t('No kits are listed for this model yet.','这个车型暂未上架套件。')}</p><a class="button-primary" href="#contact" data-route="contact">${t('Ask about this model','咨询这款车型')} ↗</a></div>`}`;
+      host.querySelectorAll('[data-route]').forEach(bindRoute);
+    }
     function catalogCard(model){
       const ready=Boolean(model.hasDetail);
       const media=ready&&model.image?`<img src="${model.image}" alt="YOFER ${model.brand} ${model.name} body kit" loading="lazy">`:'<span class="catalog-card-pending">Image pending</span>';
-      const body=`<div class="catalog-card-body"><p class="mono">${model.brand}</p><h4>${model.name}</h4><p>${model.year||'Model platform'}${model.type?` · ${model.type}`:''}</p><span class="catalog-card-link">${ready?'Explore model':'Coming soon'} <span aria-hidden="true">${ready?'↗':'—'}</span></span></div>`;
+      const body=`<div class="catalog-card-body"><p class="mono">${catalogBrandLabel(model)}</p><h4>${model.name}</h4>${model.year?`<p>${catalogYear(model)}</p>`:''}<span class="catalog-card-link">${catalogRoute(model)==='platform'?t('View model space','查看车型空间'):ready?'Explore model':'Coming soon'} <span aria-hidden="true">${catalogRoute(model)?'↗':'—'}</span></span></div>`;
       const card=`<div class="catalog-card-media">${media}</div>${body}`;
-      return ready?`<a class="catalog-card" href="#model=${model.slug}" data-route="model" data-slug="${model.slug}">${card}</a>`:`<article class="catalog-card" aria-label="${model.brand} ${model.name}, coming soon">${card}</article>`;
+      return catalogRoute(model)?`<a class="catalog-card" ${catalogLinkAttrs(model)}>${card}</a>`:`<article class="catalog-card" aria-label="${model.brand} ${model.name}, coming soon">${card}</article>`;
     }
     function renderCatalogPage(){
       const host=document.getElementById('catalogModels');
       if(!host)return;
       const models=allCatalogModels();
-      const brands=['all',...catalog.map(brand=>brand.brand)];
-      const pending=models.filter(model=>!model.hasDetail);
+      const brands=[{brand:'all'},...catalog];
       const active=state.catalogBrand;
       const filtered=(active==='all'?models:models.filter(model=>model.brand===active));
       const filteredAvailable=filtered.filter(model=>model.hasDetail);
       const filteredPending=filtered.filter(model=>!model.hasDetail);
-      const filters=brands.map(brand=>`<button class="catalog-filter ${active===brand?'active':''}" type="button" data-brand-filter="${brand}" aria-pressed="${active===brand?'true':'false'}">${brand==='all'?'All brands':brand}</button>`).join('');
+      const filters=brands.map(item=>{const brand=item.brand;return `<button class="catalog-filter ${active===brand?'active':''}" type="button" data-brand-filter="${brand}" aria-pressed="${active===brand?'true':'false'}">${brand==='all'?'All brands':catalogBrandLabel(item)}</button>`}).join('');
       const availableCards=filteredAvailable.map(catalogCard).join('');
       const pendingCards=filteredPending.map(catalogCard).join('');
       host.innerHTML=`<div class="catalog-toolbar"><p class="catalog-filter-label">Filter by brand</p><div class="catalog-filters" role="group" aria-label="Filter catalog by brand">${filters}</div></div><div class="catalog-results-head"><h3>Featured models</h3><p>${filteredAvailable.length} model${filteredAvailable.length===1?'':'s'} ready to explore</p></div><div class="catalog-card-grid">${availableCards||'<p class="catalog-empty">No featured models in this brand yet.</p>'}</div><div class="catalog-results-head catalog-coming-head"><h3>Coming soon</h3><p>${filteredPending.length} platform${filteredPending.length===1?'':'s'} in preparation</p></div><div class="catalog-card-grid">${pendingCards||'<p class="catalog-empty">No pending models in this filter.</p>'}</div>`;
@@ -1260,7 +1278,7 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
       host.querySelectorAll('[data-route]').forEach(bindRoute);
     }
     function renderModels(){
-      const built=allModels().filter(m=>!m.comparisonOnly);
+      const built=allCatalogModels().filter(m=>m.hasDetail&&!m.comparisonOnly);
       document.getElementById('featuredModels').innerHTML=
         `<div class="built">${built.map(m=>`<a href="#model=${m.slug}" data-route="model" data-slug="${m.slug}"><div class="thumb"><img src="${m.image}" alt="YOFER ${m.brand} ${m.name} body kit" loading="lazy"></div><div class="body"><p class="mono">${m.brand}</p><h3>${m.name}</h3><p>${m.year} \u00b7 ${m.type}</p><span class="card-link">${t('View design','\u67e5\u770b\u8bbe\u8ba1')} <span aria-hidden="true">\u2197</span></span></div></a>`).join('')}</div>`
         +`<div class="index">${catalog.map(platformBrand).join('')}</div>`;
@@ -1446,7 +1464,7 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
         if(el.matches('a')&&(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey))return;
         event.preventDefault();
         const {route,slug}=el.dataset;
-        const hash=route==='model'?`#model=${slug}`:`#${route}`;
+        const hash=slug?`#${route}=${slug}`:`#${route}`;
         if(location.hash!==hash)history.pushState({},'',hash);
         showRoute(true);
       });
@@ -1501,9 +1519,11 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
     function toggleLanguage(){
       state.lang=state.lang==='en'?'zh':'en';
       syncLanguageControls();
+      renderCatalogMenu();
       renderHero();
       renderModels();
       if(state.model&&document.getElementById('modelView').classList.contains('active'))renderModel(state.model.slug);
+      if(document.getElementById('platformView').classList.contains('active'))renderPlatform(location.hash.slice(10));
     }
     function renderMobileNav(){
       const menu=document.getElementById('mobileNav');
@@ -1518,12 +1538,13 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
     let routeTransition=null;
     history.scrollRestoration='manual';
     function routeView(hash){
-      const route=hash.startsWith('#model=')?'model':hash==='#wechatQR'?'contact':hash.slice(1);
+      const route=hash==='#wechatQR'?'contact':hash.slice(1).split('=')[0];
       return document.getElementById(`${route}View`)||document.getElementById('homeView');
     }
     function showRoute(fromLink){
       const hash=location.hash||'#home';
       if(hash===requestedHash){
+        setCatalogOpen(false);
         setMobileNav(false);
         if(fromLink===true&&hash===renderedHash&&!routeTransition)positionRoute(hash);
         return;
@@ -1535,7 +1556,7 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
       const view=routeView(hash);
       const previousView=renderedHash&&routeView(renderedHash);
       const apply=()=>{if(routeRequestId===requestId)applyRoute(hash,view)};
-      const viewChanged=previousView&&(previousView!==view||hash.startsWith('#model=')&&hash!==renderedHash);
+      const viewChanged=previousView&&(previousView!==view||hash.includes('=')&&hash!==renderedHash);
       if(!viewChanged||reducedMotion.matches||!document.startViewTransition){apply();return}
       const transition=document.startViewTransition(apply);
       routeTransition=transition;
@@ -1560,17 +1581,17 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
         activeView.classList.add('active');
       }
       if(isModel)renderModel(hash.slice(7));
+      else if(activeView.id==='platformView')renderPlatform(hash.slice(10));
       else if(activeView.id==='homeView')renderHero();
 
       // Position the destination before the browser captures the new page.
       positionRoute(hash);
       renderedHash=hash;
       initScrollAnimations(activeView);
-      document.getElementById('catalogMenu').classList.remove('open');
-      document.getElementById('catalogTrigger').setAttribute('aria-expanded','false');
+      setCatalogOpen(false);
       setMobileNav(false);
-      const activeRoute=isModel?'catalog':activeView.id.replace('View','');
-      document.querySelectorAll('.nav-links [data-route],.mobile-nav [data-route]').forEach(link=>{
+      const activeRoute=isModel||activeView.id==='platformView'?'catalog':activeView.id.replace('View','');
+      [...desktopNavLinks,...mobileNav.querySelectorAll('[data-route]')].forEach(link=>{
         if(link.dataset.route===activeRoute)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
       });
       hoveredNavLink=focusedNavLink=null;
@@ -1595,11 +1616,53 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
     window.onpopstate=showRoute;
     window.onhashchange=showRoute;
     renderMobileNav();
-    function setupCatalogHover(){const trigger=document.getElementById('catalogTrigger');if(!trigger||trigger.matches('a[data-route]'))return;const shell=trigger.closest('.catalog-shell');const menu=document.getElementById('catalogMenu');if(!shell||!menu)return;const desktop=()=>window.matchMedia('(min-width:901px) and (hover:hover)').matches;let closeTimer;const cancelClose=()=>{if(closeTimer){clearTimeout(closeTimer);closeTimer=undefined}};const setOpen=open=>{cancelClose();menu.classList.toggle('open',open);trigger.setAttribute('aria-expanded',open?'true':'false')};const closeSoon=()=>{cancelClose();closeTimer=setTimeout(()=>{if(desktop()&&!shell.matches(':hover')&&!shell.contains(document.activeElement))setOpen(false)},220)};shell.addEventListener('mouseenter',()=>{if(desktop())setOpen(true)});shell.addEventListener('mouseleave',()=>{if(desktop())closeSoon()});shell.addEventListener('focusin',()=>setOpen(true));shell.addEventListener('focusout',()=>setTimeout(()=>{if(!shell.contains(document.activeElement))closeSoon()},0));trigger.onclick=()=>{if(desktop())return;setOpen(!menu.classList.contains('open'))};setOpen(false)}
-    setupCatalogHover();
-    function activateCatalogBrand(menu,card){menu.querySelectorAll('.catalog-brand').forEach(item=>{const active=item===card;item.classList.toggle('active',active);item.setAttribute('aria-expanded',active?'true':'false')})}
-    function bindCatalogBrandInteractions(menu){const hoverDesktop=()=>window.matchMedia('(min-width:901px) and (hover:hover)').matches;menu.querySelectorAll('.catalog-brand').forEach(card=>{card.addEventListener('mouseenter',()=>{if(hoverDesktop())activateCatalogBrand(menu,card)});card.addEventListener('focusin',()=>activateCatalogBrand(menu,card));card.addEventListener('click',()=>{if(!hoverDesktop())activateCatalogBrand(menu,card)});card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();activateCatalogBrand(menu,card)}})})}
-    function renderCatalogMenu(){const menu=document.getElementById('catalogMenu');menu.innerHTML=catalog.map((brand,index)=>`<div class="catalog-brand" data-brand="${index}" tabindex="0" role="button" aria-expanded="false"><h4>${brand.brand}</h4><div class="catalog-models">${brand.models.map(model=>{const label=`${model.name}${model.year?` ${model.year}`:''}`;return model.hasDetail?`<button data-route="model" data-slug="${model.slug}">${label} <span aria-hidden="true">&#8599;</span></button>`:`<span class="catalog-model-item">${label}</span>`}).join('')}</div></div>`).join('');bindCatalogBrandInteractions(menu);menu.querySelectorAll('[data-route]').forEach(bindRoute)}
+    const catalogTrigger=document.getElementById('catalogTrigger');
+    const catalogMenu=document.getElementById('catalogMenu');
+    const catalogShell=catalogTrigger.closest('.catalog-shell');
+    const catalogDesktop=window.matchMedia('(min-width:901px) and (hover:hover)');
+    let catalogCloseTimer;
+    function setCatalogOpen(open){
+      clearTimeout(catalogCloseTimer);
+      catalogMenu.hidden=!open;
+      catalogMenu.classList.toggle('open',open);
+      catalogTrigger.setAttribute('aria-expanded',String(open));
+    }
+    catalogTrigger.addEventListener('pointerenter',event=>{
+      if(catalogDesktop.matches&&event.pointerType!=='touch')setCatalogOpen(true);
+    });
+    catalogMenu.addEventListener('pointerenter',()=>clearTimeout(catalogCloseTimer));
+    catalogShell.addEventListener('pointerleave',()=>{
+      clearTimeout(catalogCloseTimer);
+      catalogCloseTimer=setTimeout(()=>{
+        if(!catalogShell.matches(':hover')&&!catalogMenu.contains(document.activeElement))setCatalogOpen(false);
+      },170);
+    });
+    catalogTrigger.addEventListener('keydown',event=>{
+      if(event.key!=='ArrowDown'&&event.key!==' ')return;
+      event.preventDefault();
+      setCatalogOpen(true);
+      catalogMenu.querySelector('a')?.focus({preventScroll:true});
+    });
+    catalogShell.addEventListener('focusout',event=>{
+      if(!catalogShell.contains(event.relatedTarget))setCatalogOpen(false);
+    });
+    document.addEventListener('keydown',event=>{
+      if(event.key!=='Escape'||catalogMenu.hidden)return;
+      if(catalogMenu.contains(document.activeElement))catalogTrigger.focus({preventScroll:true});
+      setCatalogOpen(false);
+    });
+    document.addEventListener('pointerdown',event=>{
+      if(!catalogShell.contains(event.target))setCatalogOpen(false);
+    });
+    catalogDesktop.addEventListener('change',()=>setCatalogOpen(false));
+    function renderCatalogMenu(){
+      const columns=catalog.map(brand=>`<section class="catalog-brand"><h3>${catalogBrandLabel(brand)}</h3><ul class="catalog-models">${brand.models.map(model=>{
+        const label=model.name;
+        return `<li>${catalogRoute(model)?`<a class="catalog-model-item" ${catalogLinkAttrs(model)}>${label}</a>`:`<span class="catalog-model-item">${label}</span>`}</li>`;
+      }).join('')}</ul></section>`).join('');
+      catalogMenu.innerHTML=`<div class="container catalog-menu-grid">${columns}<div class="catalog-menu-footer"><a href="#catalog" data-route="catalog">${t('View full catalog','查看完整目录')} ↗</a></div></div>`;
+      catalogMenu.querySelectorAll('[data-route]').forEach(bindRoute);
+    }
     const marketData={
       'United States':{countryId:'us',models:['tesla-model-y-juniper']},'Canada':{countryId:'ca',models:['tesla-model-y-juniper']},'Mexico':{countryId:'mx',models:['tesla-model-y-juniper']},'Turkey':{countryId:'tr',models:['tesla-model-y-juniper']},'Kazakhstan':{countryId:'kz',models:['tesla-model-y-juniper']},'Uzbekistan':{countryId:'uz',models:['tesla-model-y-juniper']},'Russia':{countryId:'ru',models:['tesla-model-y-juniper']},'Ukraine':{countryId:'ua',models:['tesla-model-y-juniper']},'Romania':{countryId:'ro',models:['tesla-model-y-juniper']},'Germany':{countryId:'de',models:['tesla-model-y-juniper']},'United Kingdom':{countryId:'gb',models:['tesla-model-y-juniper']},'France':{countryId:'fr',models:['tesla-model-y-juniper']},'Sweden':{countryId:'se',models:['tesla-model-y-juniper']},'Finland':{countryId:'fi',models:['tesla-model-y-juniper']},'Thailand':{countryId:'th',models:['tesla-model-y-juniper']},'Philippines':{countryId:'ph',models:['tesla-model-y-juniper']},'Cambodia':{countryId:'kh',models:['tesla-model-y-juniper']},'Malaysia':{countryId:'my',models:['tesla-model-y-juniper']},'Singapore':{countryId:'sg',models:['tesla-model-y-juniper']},'Australia':{countryId:'au',models:['tesla-model-y-juniper']}
     };
