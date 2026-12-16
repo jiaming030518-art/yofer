@@ -297,21 +297,34 @@ section{position:relative}
 .statement-copy .intro-copy{color:var(--ink-2);margin:0;max-width:36ch;font-size:1rem;line-height:1.75}
 /* ------------------------------------------------------- platform index */
 .featured{padding:var(--s-4) 0}
-.built{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.built a{min-width:0;background:transparent;display:grid;grid-template-rows:auto 1fr}
-.built .thumb{background:var(--recess);aspect-ratio:var(--media);overflow:hidden;
-              border:0}
-.built .thumb img{height:100%;object-fit:cover;object-position:center 56%;
-                  filter:saturate(.8);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.built a:hover .thumb img{transform:scale(1.035)}
-.built .body{padding:22px 0 4px;display:flex;flex-direction:column}
-.built .body .mono{margin:0}
-.built .body h3{margin:9px 0 8px;font-size:1.4rem;letter-spacing:-.035em;font-weight:600;line-height:1.2}
-.built .body p{margin:0;color:var(--ink-2);font-size:.875rem}
-.built .body .go,.built .body .card-link{margin-top:18px;padding-top:14px;
-  border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;
-  font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;text-decoration:none}
-.built a:hover .go,.built a:hover .card-link{color:var(--accent-ink)}
+.program-strip{--cut:clamp(54px,9vw,140px);position:relative;display:flex;isolation:isolate;overflow:hidden}
+.program-option{position:relative;flex:1 1 0;min-width:0;padding:0;text-align:left;color:var(--ink-2);
+  transition:flex-grow .38s cubic-bezier(.22,.7,.25,1)}
+.program-option[aria-pressed="true"]{flex-grow:3.3;color:var(--ink)}
+.program-shot{position:relative;display:block;margin-left:calc(-1 * var(--cut));height:clamp(224px,25vw,375px);
+  overflow:hidden;background:var(--recess);clip-path:polygon(var(--cut) 0,100% 0,calc(100% - var(--cut)) 100%,0 100%)}
+.program-option:first-child .program-shot{margin-left:0;clip-path:polygon(0 0,100% 0,calc(100% - var(--cut)) 100%,0 100%)}
+.program-option:last-child .program-shot{clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%)}
+.program-option+.program-option .program-shot{margin-left:calc(6px - var(--cut))}
+.program-shot img{position:absolute;height:100%;width:auto;max-width:none;left:50%;transform:translateX(-50%);filter:grayscale(1) brightness(.77);transition:filter .3s ease-out}
+.program-option[aria-pressed="true"] img{filter:none}
+@media(min-width:721px){.program-option[aria-pressed="true"] img{mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}}
+.program-label{display:block;padding:12px 4px 8px;line-height:1.25}
+.program-label small{display:block;font:0.65rem/1.5 "DM Mono",monospace;text-transform:uppercase;letter-spacing:.1em}
+.program-label strong{display:block;margin-top:3px;font-size:clamp(.84rem,1.3vw,1.12rem)}
+.program-option:focus-visible{outline:none}
+.program-option:focus-visible .program-label{outline:2px solid var(--accent-ink);outline-offset:-2px}
+.program-detail{display:inline-block;margin-top:12px;padding:8px 0;color:var(--accent-ink);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:720px){
+  .program-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-top:66.6667%}
+  .program-option{position:static;align-self:stretch;border-bottom:2px solid var(--line)}
+  .program-option[aria-pressed="true"]{border-bottom-color:var(--accent)}
+  .program-strip .program-option .program-shot{display:none;position:absolute;inset:0 0 auto;margin:0;height:auto;aspect-ratio:3/2;clip-path:none}
+  .program-strip .program-option[aria-pressed="true"] .program-shot{display:block}
+  .program-shot img{inset:0;width:100%;height:100%;object-fit:contain;transform:none}
+  .program-label{min-height:54px}
+}
+@media(prefers-reduced-motion:reduce){.program-option,.program-shot img{transition:none}}
 /* the honest catalogue list */
 .index{margin-top:var(--s-3);border-top:1px solid var(--ink)}
 .index .platform-brand{display:grid;grid-template-columns:minmax(200px,.5fr) minmax(0,1.5fr);
@@ -717,7 +730,7 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
 }
 @media(max-width:720px){
   :root{--s-3:44px;--s-4:72px}
-  .built,.cap-grid,.adv-grid{grid-template-columns:1fr}
+  .cap-grid,.adv-grid{grid-template-columns:1fr}
   .head{grid-template-columns:1fr;gap:var(--s-1);align-items:start;margin-bottom:var(--s-2)}
   .head h2{max-width:100%}
   .index .platform-brand{grid-template-columns:1fr;gap:12px;padding:20px 0}
@@ -760,7 +773,7 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
   .case-study .kit-caption{padding-right:0;font-size:.6875rem}
   .case-study .kit-caption span:last-child{display:none}
   .statement-image{aspect-ratio:4/3}
-  .model-card img,.built .thumb img{min-height:0}
+  .model-card img{min-height:0}
   #modelView .model-detail-section{padding:70px 0}
   #modelView .detail-subhead{display:grid;gap:7px;margin-bottom:15px}
   #modelView .detail-subhead :is(h2,h3){text-align:left}
@@ -1290,9 +1303,36 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
     }
     function renderModels(){
       const built=allCatalogModels().filter(m=>m.hasDetail&&!m.comparisonOnly);
-      document.getElementById('featuredModels').innerHTML=
-        `<div class="built">${built.map(m=>`<a href="#model=${m.slug}" data-route="model" data-slug="${m.slug}"><div class="thumb"><img src="${m.image}" alt="YOFER ${m.brand} ${m.name} body kit" loading="lazy"></div><div class="body"><p class="mono">${m.brand}</p><h3>${m.name}</h3><p>${m.year} \u00b7 ${m.type}</p><span class="card-link">${t('View design','\u67e5\u770b\u8bbe\u8ba1')} <span aria-hidden="true">\u2197</span></span></div></a>`).join('')}</div>`
+      const host=document.getElementById('featuredModels');
+      const selected=built.find(m=>m.slug===host.dataset.program)||built[0];
+      host.innerHTML=(selected?`<div class="program-strip" role="group" aria-label="${t('Featured vehicle designs','精选车型设计')}">${built.map(m=>`<button type="button" class="program-option" data-program="${m.slug}" aria-pressed="${m===selected}"><span class="program-shot"><img src="${m.image}" alt="" loading="lazy" decoding="async"></span><span class="program-label"><small>${m.brand}</small><strong>${m.name}</strong></span></button>`).join('')}</div><a class="program-detail" data-route="model"></a>`:'')
         +`<div class="index">${catalog.map(platformBrand).join('')}</div>`;
+      if(selected){
+        const options=Array.from(host.querySelectorAll('.program-option'));
+        const detail=host.querySelector('.program-detail');
+        const select=m=>{
+          host.dataset.program=m.slug;
+          options.forEach(option=>option.setAttribute('aria-pressed',String(option.dataset.program===m.slug)));
+          detail.href=`#model=${m.slug}`;
+          detail.dataset.slug=m.slug;
+          detail.textContent=t(`Explore ${m.name}`,`查看 ${m.name}`)+' ↗';
+        };
+        let lastPointerX,lastPointerY;
+        options.forEach((option,i)=>{
+          option.addEventListener('pointermove',event=>{
+            if(event.pointerType!=='mouse'||(event.clientX===lastPointerX&&event.clientY===lastPointerY))return;
+            lastPointerX=event.clientX;lastPointerY=event.clientY;
+            if(host.dataset.program!==built[i].slug)select(built[i]);
+          });
+          option.addEventListener('click',()=>select(built[i]));
+          option.addEventListener('focus',()=>select(built[i]));
+          option.addEventListener('keydown',event=>{
+            if(!['ArrowLeft','ArrowRight'].includes(event.key))return;
+            event.preventDefault();options[(i+(event.key==='ArrowRight'?1:-1)+options.length)%options.length].focus();
+          });
+        });
+        select(selected);
+      }
       renderCatalogPage();
       document.querySelectorAll('[data-route]').forEach(bindRoute);
     }
