@@ -297,34 +297,61 @@ section{position:relative}
 .statement-copy .intro-copy{color:var(--ink-2);margin:0;max-width:36ch;font-size:1rem;line-height:1.75}
 /* ------------------------------------------------------- platform index */
 .featured{padding:var(--s-4) 0}
-.program-strip{--cut:clamp(54px,9vw,140px);position:relative;display:flex;isolation:isolate;overflow:hidden}
-.program-option{position:relative;flex:1 1 0;min-width:0;padding:0;text-align:left;color:var(--ink-2);
-  transition:flex-grow .38s cubic-bezier(.22,.7,.25,1)}
-.program-option[aria-pressed="true"]{flex-grow:3.3;color:var(--ink)}
-.program-shot{position:relative;display:block;margin-left:calc(-1 * var(--cut));height:clamp(224px,25vw,375px);
-  overflow:hidden;background:var(--recess);clip-path:polygon(var(--cut) 0,100% 0,calc(100% - var(--cut)) 100%,0 100%)}
-.program-option:first-child .program-shot{margin-left:0;clip-path:polygon(0 0,100% 0,calc(100% - var(--cut)) 100%,0 100%)}
-.program-option:last-child .program-shot{clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%)}
-.program-option+.program-option .program-shot{margin-left:calc(6px - var(--cut))}
-.program-shot img{position:absolute;height:100%;width:auto;max-width:none;left:50%;transform:translateX(-50%);filter:grayscale(1) brightness(.77);transition:filter .3s ease-out}
-.program-option[aria-pressed="true"] img{filter:none}
-@media(min-width:721px){.program-option[aria-pressed="true"] img{mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}}
-.program-label{display:block;padding:12px 4px 8px;line-height:1.25}
-.program-label small{display:block;font:0.65rem/1.5 "DM Mono",monospace;text-transform:uppercase;letter-spacing:.1em}
-.program-label strong{display:block;margin-top:3px;font-size:clamp(.84rem,1.3vw,1.12rem)}
-.program-option:focus-visible{outline:none}
-.program-option:focus-visible .program-label{outline:2px solid var(--accent-ink);outline-offset:-2px}
-.program-detail{display:inline-block;margin-top:12px;padding:8px 0;color:var(--accent-ink);font-weight:700;text-decoration:underline;text-underline-offset:4px}
-@media(max-width:720px){
-  .program-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-top:66.6667%}
-  .program-option{position:static;align-self:stretch;border-bottom:2px solid var(--line)}
-  .program-option[aria-pressed="true"]{border-bottom-color:var(--accent)}
-  .program-strip .program-option .program-shot{display:none;position:absolute;inset:0 0 auto;margin:0;height:auto;aspect-ratio:3/2;clip-path:none}
-  .program-strip .program-option[aria-pressed="true"] .program-shot{display:block}
-  .program-shot img{inset:0;width:100%;height:100%;object-fit:contain;transform:none}
-  .program-label{min-height:54px}
+.program-strip{--program-ease:cubic-bezier(.455,.03,.515,.955);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 12px}
+.program-option{display:block;min-width:0;color:var(--ink-2)}
+.program-option:is(:hover,:focus-visible),.program-option[data-open]{color:var(--ink)}
+.program-shot{position:relative;display:block;overflow:hidden;aspect-ratio:4/3;background:var(--recess)}
+.program-layer{position:absolute;inset:0;display:block}
+.program-layer img{width:100%;height:100%;object-fit:contain}
+.program-layer--muted{display:none}
+.program-label{display:grid;gap:4px;padding-top:12px;line-height:1.3}
+.program-label small{font:0.65rem/1.5 "DM Mono",monospace;text-transform:uppercase;letter-spacing:.1em}
+.program-label strong{font-size:.875rem;font-weight:700}
+.program-option:first-child{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column}
+.program-option:first-child .program-shot{flex:1;aspect-ratio:auto}
+@media(min-width:1200px) and (hover:hover){
+  .program-strip{--panel-h:clamp(240px,18.75vw,360px);--slash:calc(var(--panel-h) * .653);--end:calc(var(--slash) / 2 - 12px);display:flex;gap:0;overflow:hidden}
+  .program-strip .program-option{display:block;flex:1 1 0;pointer-events:none;margin-right:calc(12px - var(--slash));transition:flex-grow 1s var(--program-ease)}
+  .program-strip .program-option:last-child{margin-right:calc(-1 * var(--end))}
+  .program-strip .program-option[data-open]{flex-grow:2.6}
+  .program-strip .program-shot{height:var(--panel-h);aspect-ratio:auto;pointer-events:auto;clip-path:polygon(var(--slash) 0,100% 0,calc(100% - var(--slash)) 100%,0 100%)}
+  .program-option:first-child .program-shot{clip-path:polygon(0 0,100% 0,calc(100% - var(--slash)) 100%,0 100%)}
+  .program-option:last-child .program-shot{clip-path:polygon(var(--slash) 0,calc(100% - var(--end)) 0,calc(100% - var(--end)) 100%,0 100%)}
+  .program-layer{background:var(--recess)}
+  .program-layer img{position:absolute;max-width:none;width:auto;height:calc(var(--panel-h) * var(--photo-scale));
+    top:calc(var(--panel-h) * (.93 - var(--tire-line) * var(--photo-scale)));left:calc(var(--slash) * .12);
+    transform:translateX(-13%);transition:left 1s var(--program-ease),transform 1s var(--program-ease);
+    mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  .program-option[data-open] img{left:calc((100% - var(--open-edge,0px)) * .5);transform:translateX(-50%)}
+  .program-option:first-child{--open-edge:var(--slash)}
+  .program-option:last-child{--open-edge:var(--end)}
+  .program-layer--muted{display:block;filter:grayscale(1) brightness(.78);transition:filter .45s}
+  .program-option:not([data-open]):hover .program-layer--muted{filter:grayscale(.3) brightness(.92)}
+  .program-layer--color{opacity:0;transition:opacity .3s ease}
+  .program-option[data-open] .program-layer--color{opacity:1;transition:opacity 1s ease .05s}
+  .program-label{pointer-events:auto;padding:14px 8px 7px 2px;max-width:calc(100% - var(--slash) + 12px);opacity:.67;transition:opacity .45s}
+  .program-option:last-child .program-label{max-width:calc(100% - var(--end))}
+  .program-option[data-open] .program-label{opacity:1}
+  .program-option:focus-visible{outline:none}
+  .program-option:focus-visible .program-label{outline:2px solid var(--accent-ink);outline-offset:-2px}
 }
-@media(prefers-reduced-motion:reduce){.program-option,.program-shot img{transition:none}}
+@media(max-width:989px){
+  .program-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .program-option:first-child{grid-row:auto;display:block}
+  .program-option:first-child .program-shot{aspect-ratio:3/2}
+}
+@media(max-width:749px){
+  .program-strip{display:flex;flex-direction:column;gap:10px}
+  .program-strip .program-option{position:relative;overflow:hidden;height:58px;background:var(--recess);transition:height .4s cubic-bezier(.2,0,0,1)}
+  .program-strip .program-option[data-open]{height:124px}
+  .program-strip .program-shot{position:absolute;inset:0;aspect-ratio:auto;filter:grayscale(1) brightness(.82);transition:filter .35s ease}
+  .program-strip .program-option[data-open] .program-shot{filter:none}
+  .program-layer img{object-fit:cover;object-position:center 58%}
+  .program-shot::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--paper) 4%,rgba(246,247,246,.9) 24%,transparent 57%)}
+  .program-label{position:absolute;top:50%;left:14px;padding:0;transform:translateY(-50%);color:var(--ink)}
+  .program-option:focus-visible{outline-offset:-2px}
+}
+@media(prefers-reduced-motion:reduce){.program-strip .program-option,.program-shot,.program-layer,.program-layer img,.program-label{transition:none}}
 /* the honest catalogue list */
 .index{margin-top:var(--s-3);border-top:1px solid var(--ink)}
 .index .platform-brand{display:grid;grid-template-columns:minmax(200px,.5fr) minmax(0,1.5fr);
@@ -1301,38 +1328,47 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
       host.querySelectorAll('[data-brand-filter]').forEach(button=>button.addEventListener('click',()=>{state.catalogBrand=button.dataset.brandFilter;renderCatalogPage()}));
       host.querySelectorAll('[data-route]').forEach(bindRoute);
     }
+    // This showcase has its own approved lineup, independent of the opening hero.
+    const featuredPrograms=[
+      ['tesla-model-y-juniper',1.55,.78],['tesla-model-3-2023-2026',1.55,.76],
+      ['zeekr-007-gt',1.55,.72],['xiaomi-yu7',1.55,.76],['zeekr-009',1.45,.75]
+    ];
     function renderModels(){
-      const built=allCatalogModels().filter(m=>m.hasDetail&&!m.comparisonOnly);
+      const models=allCatalogModels();
+      const built=featuredPrograms.flatMap(([slug,scale,tireLine])=>{
+        const model=models.find(item=>item.slug===slug&&item.hasDetail&&item.image);
+        return model?[{...model,scale,tireLine}]:[];
+      });
       const host=document.getElementById('featuredModels');
-      const selected=built.find(m=>m.slug===host.dataset.program)||built[0];
-      host.innerHTML=(selected?`<div class="program-strip" role="group" aria-label="${t('Featured vehicle designs','精选车型设计')}">${built.map(m=>`<button type="button" class="program-option" data-program="${m.slug}" aria-pressed="${m===selected}"><span class="program-shot"><img src="${m.image}" alt="" loading="lazy" decoding="async"></span><span class="program-label"><small>${m.brand}</small><strong>${m.name}</strong></span></button>`).join('')}</div><a class="program-detail" data-route="model"></a>`:'')
-        +`<div class="index">${catalog.map(platformBrand).join('')}</div>`;
-      if(selected){
-        const options=Array.from(host.querySelectorAll('.program-option'));
-        const detail=host.querySelector('.program-detail');
-        const select=m=>{
-          host.dataset.program=m.slug;
-          options.forEach(option=>option.setAttribute('aria-pressed',String(option.dataset.program===m.slug)));
-          detail.href=`#model=${m.slug}`;
-          detail.dataset.slug=m.slug;
-          detail.textContent=t(`Explore ${m.name}`,`查看 ${m.name}`)+' ↗';
-        };
-        let lastPointerX,lastPointerY;
-        options.forEach((option,i)=>{
-          option.addEventListener('pointermove',event=>{
-            if(event.pointerType!=='mouse'||(event.clientX===lastPointerX&&event.clientY===lastPointerY))return;
-            lastPointerX=event.clientX;lastPointerY=event.clientY;
-            if(host.dataset.program!==built[i].slug)select(built[i]);
-          });
-          option.addEventListener('click',()=>select(built[i]));
-          option.addEventListener('focus',()=>select(built[i]));
-          option.addEventListener('keydown',event=>{
-            if(!['ArrowLeft','ArrowRight'].includes(event.key))return;
-            event.preventDefault();options[(i+(event.key==='ArrowRight'?1:-1)+options.length)%options.length].focus();
-          });
-        });
-        select(selected);
-      }
+      host.innerHTML=`<div class="program-strip" role="group" aria-label="${t('Featured vehicle designs','精选车型设计')}">${built.map((m,i)=>{
+        const shot=`<img src="${m.image}" alt="" loading="lazy" decoding="async">`;
+        return `<a class="program-option" ${catalogLinkAttrs(m)} ${i===0?'data-open':''} style="--photo-scale:${m.scale};--tire-line:${m.tireLine}"><span class="program-shot" aria-hidden="true"><span class="program-layer program-layer--muted">${shot}</span><span class="program-layer program-layer--color">${shot}</span></span><span class="program-label"><small>${m.brand}</small><strong>${m.name}</strong></span></a>`;
+      }).join('')}</div><div class="index">${catalog.map(platformBrand).join('')}</div>`;
+      const strip=host.querySelector('.program-strip');
+      const options=Array.from(strip.querySelectorAll('.program-option'));
+      let active=options[0],lastX,lastY;
+      const select=option=>{
+        if(!option||option===active)return;
+        active?.removeAttribute('data-open');
+        option.setAttribute('data-open','');
+        active=option;
+      };
+      strip.addEventListener('pointermove',event=>{
+        if(event.pointerType!=='mouse'||(event.clientX===lastX&&event.clientY===lastY))return;
+        lastX=event.clientX;lastY=event.clientY;
+        select(event.target.closest('.program-option'));
+      });
+      strip.addEventListener('pointerleave',event=>{
+        if(event.pointerType==='mouse'&&!strip.contains(document.activeElement))select(options[0]);
+      });
+      strip.addEventListener('focusin',event=>{if(event.target.matches(':focus-visible'))select(event.target.closest('.program-option'))});
+      strip.addEventListener('focusout',event=>{if(!strip.contains(event.relatedTarget)&&!strip.matches(':hover'))select(options[0])});
+      strip.addEventListener('click',event=>{
+        const option=event.target.closest('.program-option');
+        if(option&&event.detail>0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey&&matchMedia('(max-width:749px)').matches&&option!==active){
+          event.preventDefault();event.stopPropagation();select(option);
+        }
+      },true);
       renderCatalogPage();
       document.querySelectorAll('[data-route]').forEach(bindRoute);
     }
