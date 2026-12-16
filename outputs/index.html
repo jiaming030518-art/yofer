@@ -310,7 +310,8 @@ section{position:relative}
 .program-option:first-child{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column}
 .program-option:first-child .program-shot{flex:1;aspect-ratio:auto}
 @media(min-width:1200px) and (hover:hover){
-  .program-strip{--panel-h:clamp(240px,18.75vw,360px);--slash:calc(var(--panel-h) * .653);--end:calc(var(--slash) / 2 - 12px);display:flex;gap:0;overflow:hidden}
+  .program-strip{--panel-h:clamp(248px,20.5vw,384px);--slash:calc(var(--panel-h) * .653);--end:calc(var(--slash) / 2 - 12px);display:flex;gap:0;overflow:hidden;
+    margin-inline:calc(-1 * min(2vw,32px))}
   .program-strip .program-option{display:block;flex:1 1 0;pointer-events:none;margin-right:calc(12px - var(--slash));transition:flex-grow 1s var(--program-ease)}
   .program-strip .program-option:last-child{margin-right:calc(-1 * var(--end))}
   .program-strip .program-option[data-open]{flex-grow:2.6}
@@ -319,7 +320,7 @@ section{position:relative}
   .program-option:last-child .program-shot{clip-path:polygon(var(--slash) 0,calc(100% - var(--end)) 0,calc(100% - var(--end)) 100%,0 100%)}
   .program-layer{background:var(--recess)}
   .program-layer img{position:absolute;max-width:none;width:auto;height:calc(var(--panel-h) * var(--photo-scale));
-    top:calc(var(--panel-h) * (.93 - var(--tire-line) * var(--photo-scale)));left:calc(var(--slash) * .12);
+    top:calc(var(--panel-h) * (.91 - var(--tire-line) * var(--photo-scale)));left:calc(var(--slash) * .12);
     transform:translateX(-13%);transition:left 1s var(--program-ease),transform 1s var(--program-ease);
     mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
   .program-option[data-open] img{left:calc((100% - var(--open-edge,0px)) * .5);transform:translateX(-50%)}
@@ -1330,8 +1331,8 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
     }
     // This showcase has its own approved lineup, independent of the opening hero.
     const featuredPrograms=[
-      ['tesla-model-y-juniper',1.55,.78],['tesla-model-3-2023-2026',1.55,.76],
-      ['zeekr-007-gt',1.55,.72],['xiaomi-yu7',1.55,.76],['zeekr-009',1.45,.75]
+      ['tesla-model-y-juniper',1.29,.78],['tesla-model-3-2023-2026',1.37,.76],
+      ['zeekr-007-gt',1.48,.72],['xiaomi-yu7',1.39,.76],['zeekr-009',1.29,.75]
     ];
     function renderModels(){
       const models=allCatalogModels();
