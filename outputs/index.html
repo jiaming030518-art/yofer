@@ -313,12 +313,13 @@ section{position:relative}
   #platforms{container-type:inline-size}
   .program-strip{--strip-gutter:clamp(10px,.85vw,16px);--panel-h:clamp(248px,20.5vw,384px);--slash:calc(var(--panel-h) * .653);--end:calc(var(--slash) / 2 - 12px);container-type:inline-size;display:flex;gap:0;overflow:hidden;
     width:calc(100cqw - 2 * var(--strip-gutter));margin-inline:calc((100% - 100cqw) / 2 + var(--strip-gutter))}
-  /* Use the settled open width so the image does not chase a moving percentage target. */
-  .program-strip .program-option{--open-width:calc((100cqw + 4 * (var(--slash) - 12px) + var(--end)) * 2.6 / 6.6);display:block;flex:1 1 0;pointer-events:none;margin-right:calc(12px - var(--slash));transition:flex-grow var(--program-duration) var(--program-ease)}
+  /* Both outer panels lose the same width; image targets use the settled panel width. */
+  .program-strip .program-option{--open-width:calc((100cqw + 4 * (var(--slash) - 12px) + 2 * var(--end)) * 2.6 / 6.6);display:block;flex:1 1 0;pointer-events:none;margin-right:calc(12px - var(--slash));transition:flex-grow var(--program-duration) var(--program-ease)}
+  .program-strip .program-option:first-child{margin-left:calc(-1 * var(--end))}
   .program-strip .program-option:last-child{margin-right:calc(-1 * var(--end))}
   .program-strip .program-option[data-open]{flex-grow:2.6}
   .program-strip .program-shot{height:var(--panel-h);aspect-ratio:auto;pointer-events:auto;clip-path:polygon(var(--slash) 0,100% 0,calc(100% - var(--slash)) 100%,0 100%)}
-  .program-option:first-child .program-shot{clip-path:polygon(0 0,100% 0,calc(100% - var(--slash)) 100%,0 100%)}
+  .program-option:first-child .program-shot{clip-path:polygon(var(--end) 0,100% 0,calc(100% - var(--slash)) 100%,var(--end) 100%)}
   .program-option:last-child .program-shot{clip-path:polygon(var(--slash) 0,calc(100% - var(--end)) 0,calc(100% - var(--end)) 100%,0 100%)}
   .program-layer{background:var(--recess)}
   .program-layer img{position:absolute;max-width:none;width:auto;height:calc(var(--panel-h) * var(--photo-scale));
@@ -326,14 +327,15 @@ section{position:relative}
     transform:translateX(-13%);transition-property:left,transform;transition-duration:var(--program-duration);transition-timing-function:var(--program-ease);
     mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
   .program-option[data-open] img{left:calc((var(--open-width) - var(--open-edge,0px)) * .5);transform:translateX(-50%)}
-  .program-option:first-child{--open-edge:var(--slash)}
-  .program-option:first-child:not([data-open]) img{left:calc(var(--slash) * .14)}
-  .program-option:last-child{--open-edge:var(--end)}
+  .program-option:first-child{--open-edge:calc(var(--slash) - 2 * var(--end))}
+  .program-option:first-child:not([data-open]) img{left:calc(var(--end) + var(--slash) * .14)}
+  .program-option:last-child{--open-edge:calc(2 * var(--end) - var(--slash))}
   .program-layer--muted{display:block;filter:grayscale(1) brightness(.78);transition:filter .45s}
   .program-option:not([data-open]):hover .program-layer--muted{filter:grayscale(.3) brightness(.92)}
   .program-layer--color{opacity:0;transition:opacity var(--program-duration) var(--program-ease)}
   .program-option[data-open] .program-layer--color{opacity:1}
   .program-label{pointer-events:auto;padding:14px 8px 7px 2px;max-width:calc(100% - var(--slash) + 12px);opacity:.67;transition:opacity .45s}
+  .program-option:first-child .program-label{padding-left:calc(var(--end) + 2px);max-width:calc(100% - var(--slash) / 2)}
   .program-option:last-child .program-label{max-width:calc(100% - var(--end))}
   .program-option[data-open] .program-label{opacity:1}
   .program-option:focus-visible{outline:none}
