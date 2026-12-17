@@ -42,7 +42,7 @@ python -m http.server 4173 --bind 127.0.0.1 --directory outputs
 | #catalog | 产品目录、品牌筛选 | catalogView |
 | #model=车型slug | 共用车型详情模板 | modelView |
 | #about | About Me | aboutView |
-| #company | Company 与市场地图 | companyView |
+| #company | Company 与 360° 参观 | companyView |
 | #contact | 联系方式、二维码、个人信息 | contactView |
 | #wechatQR | 展示 Contact 页并定位微信二维码 | wechatQR |
 
@@ -69,7 +69,7 @@ catalog 还保留其他待补素材车型。当前品牌为 Tesla、Honda、Toyo
 
 | 区域 | 搜索标记 / 函数 | 说明 |
 | --- | --- | --- |
-| 配色、字号、间距 | :root | 当前红色强调 + 黑白灰体系，完整色表见 AGENTS.md |
+| 配色、字号、间距 | :root | 黑白灰为主，红色仅作小面积点缀，完整色表见 AGENTS.md |
 | 首页主视觉 | .hero、.hero-copy、.hero-card、renderHero() | 保留矢量 Logo 和图片融入背景；桌面左右构图，窄屏分行 |
 | 首页轮播名单 | approvedHeroSlugs、heroSlides() | 仅 Model Y Juniper；白名单新增车型须经用户明确确认，单车不显示切换控件 |
 | 车型与素材 | img、productMedia、catalog | 名称、年份、主图、图库、零件与样式数据 |
@@ -80,7 +80,7 @@ catalog 还保留其他待补素材车型。当前品牌为 Tesla、Honda、Toyo
 | 图库交互 | initModelGalleries() | 固定舞台、前后箭头、圆点/短线及键盘切换 |
 | 对比交互 | initCompare()、initAllCompares() | 固定全幅图片，用 clip-path 揭示；Pointer Events 支持鼠标和触摸 |
 | 移动菜单 | renderMobileNav()、closeMobileNav()、menuToggle | 展开、关闭、Escape、点击外部关闭、语言按钮 |
-| 市场地图 | marketData、selectMarket()、mountMarketExperience() | 关联国家高亮、推荐车型与跳转 |
+| 全球市场地图 | 已从首页与 Company 页移除 | 地图素材与授权文件保留 |
 | 个人信息 | renderChenjiamingPortraits() | 共用个人照片及联系页个人信息 |
 
 建议使用这些标记查找，避免依赖会随编辑变化的固定行号。
@@ -94,7 +94,7 @@ catalog 还保留其他待补素材车型。当前品牌为 Tesla、Honda、Toyo
 - 首页大字与真实车图是主角，车图融入浅白背景；文字不能挡车，车身只适度靠右。
 - 品牌色、图片规则、主动移除的内容、Git 保存习惯详见 AGENTS.md。
 
-当前首页内容顺序为 Hero → Design statement → Featured / 品牌索引 → Case 001 → Capability / 全球市场地图 → Personal contact → Contact 色带。它是当前实现，不表示允许新 AI 自行重新排列。
+当前首页内容顺序为 Hero → Design statement → Featured / 品牌索引 → Case 001 → Capability → Personal contact → 深色 Contact 区。它是当前实现，不表示允许新 AI 自行重新排列。
 
 ## 5. 重要素材与联系信息
 
