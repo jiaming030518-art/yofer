@@ -311,7 +311,7 @@ section{position:relative}
 .program-option[data-default] .program-shot{flex:1;aspect-ratio:auto}
 @media(min-width:1200px) and (hover:hover){
   #platforms{container-type:inline-size}
-  .program-strip{--strip-gutter:clamp(10px,.85vw,16px);--panel-h:clamp(248px,20.5vw,384px);--slash:calc(var(--panel-h) * .653);--end:calc(var(--slash) / 2 - 12px);container-type:inline-size;display:flex;gap:0;overflow:hidden;
+  .program-strip{--strip-gutter:calc((100cqw - 100%) / 4 + clamp(10px,.85vw,16px) / 2);--panel-h:clamp(248px,20.5vw,384px);--slash:calc(var(--panel-h) * .653);--end:calc(var(--slash) / 2 - 12px);container-type:inline-size;display:flex;gap:0;overflow:hidden;
     width:calc(100cqw - 2 * var(--strip-gutter));margin-inline:calc((100% - 100cqw) / 2 + var(--strip-gutter))}
   /* Both outer panels lose the same width; image targets use the settled panel width. */
   .program-strip .program-option{--open-width:calc((100cqw + 4 * (var(--slash) - 12px) + 2 * var(--end)) * 2.6 / 6.6);display:block;flex:1 1 0;pointer-events:none;margin-right:calc(12px - var(--slash));transition:flex-grow var(--program-duration) var(--program-ease)}
@@ -335,7 +335,7 @@ section{position:relative}
   .program-layer--color{opacity:0;transition:opacity var(--program-duration) var(--program-ease)}
   .program-option[data-open] .program-layer--color{opacity:1}
   .program-label{pointer-events:auto;padding:14px 8px 7px 2px;max-width:calc(100% - var(--slash) + 12px);opacity:.67;transition:opacity .45s}
-  .program-option:first-child .program-label{padding-left:calc(var(--end) + 2px);max-width:calc(100% - var(--slash) / 2)}
+  .program-option:first-child .program-label{padding-left:calc(var(--end) + 2px)}
   .program-option:last-child .program-label{max-width:calc(100% - var(--end))}
   .program-option[data-open] .program-label{opacity:1}
   .program-option:focus-visible{outline:none}
