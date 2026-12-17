@@ -310,8 +310,9 @@ section{position:relative}
 .program-option:first-child{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column}
 .program-option:first-child .program-shot{flex:1;aspect-ratio:auto}
 @media(min-width:1200px) and (hover:hover){
-  .program-strip{--panel-h:clamp(248px,20.5vw,384px);--slash:calc(var(--panel-h) * .653);--end:calc(var(--slash) / 2 - 12px);container-type:inline-size;display:flex;gap:0;overflow:hidden;
-    margin-inline:calc(-1 * min(2vw,32px))}
+  #platforms{container-type:inline-size}
+  .program-strip{--strip-gutter:clamp(10px,.85vw,16px);--panel-h:clamp(248px,20.5vw,384px);--slash:calc(var(--panel-h) * .653);--end:calc(var(--slash) / 2 - 12px);container-type:inline-size;display:flex;gap:0;overflow:hidden;
+    width:calc(100cqw - 2 * var(--strip-gutter));margin-inline:calc((100% - 100cqw) / 2 + var(--strip-gutter))}
   /* Use the settled open width so the image does not chase a moving percentage target. */
   .program-strip .program-option{--open-width:calc((100cqw + 4 * (var(--slash) - 12px) + var(--end)) * 2.6 / 6.6);display:block;flex:1 1 0;pointer-events:none;margin-right:calc(12px - var(--slash));transition:flex-grow var(--program-duration) var(--program-ease)}
   .program-strip .program-option:last-child{margin-right:calc(-1 * var(--end))}
@@ -320,11 +321,11 @@ section{position:relative}
   .program-option:first-child .program-shot{clip-path:polygon(0 0,100% 0,calc(100% - var(--slash)) 100%,0 100%)}
   .program-option:last-child .program-shot{clip-path:polygon(var(--slash) 0,calc(100% - var(--end)) 0,calc(100% - var(--end)) 100%,0 100%)}
   .program-layer{background:var(--recess)}
-  .program-layer img{position:absolute;max-width:none;width:auto;height:calc(var(--panel-h) * var(--photo-scale));
-    top:calc(var(--panel-h) * (.91 - var(--tire-line) * var(--photo-scale)));left:calc(var(--slash) * .43);
-    transform:translateX(-13%);transition:left var(--program-duration) var(--program-ease),transform var(--program-duration) var(--program-ease);
+  .program-layer img{--frame-scale:calc(var(--photo-scale) * 1.27);position:absolute;max-width:none;width:auto;height:calc(var(--panel-h) * var(--frame-scale));
+    top:calc(var(--panel-h) * (.91 - var(--tire-line) * var(--frame-scale)));left:calc(var(--slash) * .48);
+    transform:translateX(-19%);transition-property:left,top,height,transform;transition-duration:var(--program-duration);transition-timing-function:var(--program-ease);
     mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-  .program-option[data-open] img{left:calc((var(--open-width) - var(--open-edge,0px)) * .5);transform:translateX(-50%)}
+  .program-option[data-open] img{--frame-scale:var(--photo-scale);left:calc((var(--open-width) - var(--open-edge,0px)) * .5);transform:translateX(-50%)}
   .program-option:first-child{--open-edge:var(--slash)}
   .program-option:first-child:not([data-open]) img{left:calc(var(--slash) * .14)}
   .program-option:last-child{--open-edge:var(--end)}
