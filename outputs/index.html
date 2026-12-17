@@ -307,8 +307,8 @@ section{position:relative}
 .program-label{display:grid;gap:4px;padding-top:12px;line-height:1.3}
 .program-label small{font:0.65rem/1.5 "DM Mono",monospace;text-transform:uppercase;letter-spacing:.1em}
 .program-label strong{font-size:.875rem;font-weight:700}
-.program-option:first-child{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column}
-.program-option:first-child .program-shot{flex:1;aspect-ratio:auto}
+.program-option[data-default]{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column}
+.program-option[data-default] .program-shot{flex:1;aspect-ratio:auto}
 @media(min-width:1200px) and (hover:hover){
   #platforms{container-type:inline-size}
   .program-strip{--strip-gutter:clamp(10px,.85vw,16px);--panel-h:clamp(248px,20.5vw,384px);--slash:calc(var(--panel-h) * .653);--end:calc(var(--slash) / 2 - 12px);container-type:inline-size;display:flex;gap:0;overflow:hidden;
@@ -341,8 +341,8 @@ section{position:relative}
 }
 @media(max-width:989px){
   .program-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .program-option:first-child{grid-row:auto;display:block}
-  .program-option:first-child .program-shot{aspect-ratio:3/2}
+  .program-option[data-default]{grid-row:auto;display:block}
+  .program-option[data-default] .program-shot{aspect-ratio:3/2}
 }
 @media(max-width:749px){
   .program-strip{display:flex;flex-direction:column;gap:10px}
@@ -1334,8 +1334,8 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
     }
     // This showcase has its own approved lineup, independent of the opening hero.
     const featuredPrograms=[
-      ['tesla-model-y-juniper',1.29,.78],['tesla-model-3-2023-2026',1.37,.76],
-      ['zeekr-007-gt',1.48,.72],['xiaomi-yu7',1.39,.76],['zeekr-009',1.29,.75]
+      ['tesla-model-3-2023-2026',1.37,.76],['zeekr-007-gt',1.48,.72],
+      ['tesla-model-y-juniper',1.29,.78],['xiaomi-yu7',1.39,.76],['zeekr-009',1.29,.75]
     ];
     function renderModels(){
       const models=allCatalogModels();
@@ -1343,14 +1343,15 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
         const model=models.find(item=>item.slug===slug&&item.hasDetail&&item.image);
         return model?[{...model,scale,tireLine}]:[];
       });
+      const defaultProgram=built.find(model=>model.slug==='tesla-model-y-juniper')||built[0];
       const host=document.getElementById('featuredModels');
-      host.innerHTML=`<div class="program-strip" role="group" aria-label="${t('Featured vehicle designs','精选车型设计')}">${built.map((m,i)=>{
+      host.innerHTML=`<div class="program-strip" role="group" aria-label="${t('Featured vehicle designs','精选车型设计')}">${built.map(m=>{
         const shot=`<img src="${m.image}" alt="" loading="lazy" decoding="async">`;
-        return `<a class="program-option" ${catalogLinkAttrs(m)} ${i===0?'data-open':''} style="--photo-scale:${m.scale};--tire-line:${m.tireLine}"><span class="program-shot" aria-hidden="true"><span class="program-layer program-layer--muted">${shot}</span><span class="program-layer program-layer--color">${shot}</span></span><span class="program-label"><small>${m.brand}</small><strong>${m.name}</strong></span></a>`;
+        return `<a class="program-option" ${catalogLinkAttrs(m)} ${m===defaultProgram?'data-default data-open':''} style="--photo-scale:${m.scale};--tire-line:${m.tireLine}"><span class="program-shot" aria-hidden="true"><span class="program-layer program-layer--muted">${shot}</span><span class="program-layer program-layer--color">${shot}</span></span><span class="program-label"><small>${m.brand}</small><strong>${m.name}</strong></span></a>`;
       }).join('')}</div><div class="index">${catalog.map(platformBrand).join('')}</div>`;
       const strip=host.querySelector('.program-strip');
-      const options=Array.from(strip.querySelectorAll('.program-option'));
-      let active=options[0],lastX,lastY;
+      const defaultOption=strip.querySelector('[data-default]');
+      let active=defaultOption,lastX,lastY;
       const select=option=>{
         if(!option||option===active)return;
         active?.removeAttribute('data-open');
@@ -1363,10 +1364,10 @@ footer{padding:var(--s-2) 0;border-top:1px solid var(--line)}
         select(event.target.closest('.program-option'));
       });
       strip.addEventListener('pointerleave',event=>{
-        if(event.pointerType==='mouse'&&!strip.contains(document.activeElement))select(options[0]);
+        if(event.pointerType==='mouse'&&!strip.contains(document.activeElement))select(defaultOption);
       });
       strip.addEventListener('focusin',event=>{if(event.target.matches(':focus-visible'))select(event.target.closest('.program-option'))});
-      strip.addEventListener('focusout',event=>{if(!strip.contains(event.relatedTarget)&&!strip.matches(':hover'))select(options[0])});
+      strip.addEventListener('focusout',event=>{if(!strip.contains(event.relatedTarget)&&!strip.matches(':hover'))select(defaultOption)});
       strip.addEventListener('click',event=>{
         const option=event.target.closest('.program-option');
         if(option&&event.detail>0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey&&matchMedia('(max-width:749px)').matches&&option!==active){
